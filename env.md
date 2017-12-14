@@ -17,7 +17,7 @@ pip list
 
 # 关闭 virtualenv 则使用 deactivate
 ```
-## django
+## 2 django
 
 ```
 ## 安装
