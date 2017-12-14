@@ -34,6 +34,3 @@ vim zabbix_manager_web/settings.py 设置 ALLOWED_HOSTS = ["*"]
 python manage.py startapp api
 vim zabbix_manager_web/settings.py 添加 'api', 到 INSTALLED_APPS 列表中
 ```
-## 3 rest_framework
-```
-```
