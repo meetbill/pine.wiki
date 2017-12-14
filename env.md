@@ -17,3 +17,19 @@ pip list
 
 # 关闭 virtualenv 则使用 deactivate
 ```
+## django
+
+```
+## 安装
+pip install django==1.11
+
+## 创建项目
+django-admin startproject zabbix_manager_web
+cd zabbix_manager_web/
+
+## 设置权限
+vim zabbix_manager_web/settings.py 设置 ALLOWED_HOSTS = ["*"]
+
+## 创建应用
+python manage.py startapp api
+```
