@@ -8,5 +8,7 @@
 > * (2) xz -d node-v8.9.3-linux-x64.tar.xz
 > * (3) tar -xvf node-v8.9.3-linux-x64.tar
 > * (4) mv node-v8.9.3-linux-x64 /opt/nodejs
-> * (5) ln -s /opt/nodjs/bin/node  /usr/local/bin/
+> * (5) 创建软连接 
+>   * ln -s /opt/nodjs/bin/node  /usr/local/bin/
+>   * ln -s /opt/nodjs/bin/npm  /usr/local/bin/
 > * (6) node -V
