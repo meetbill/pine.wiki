@@ -11,4 +11,6 @@
 > * (5) 创建软连接 
 >   * ln -s /opt/nodjs/bin/node  /usr/local/bin/
 >   * ln -s /opt/nodjs/bin/npm  /usr/local/bin/
-> * (6) node -V
+> * (6) 检验 
+>   * node -v
+>   * npm -v
