@@ -4,6 +4,6 @@
 > * [X] [restful api](https://github.com/BillWang139967/zabbix_manager_web/wiki/restful_api)
 > * [ ] [使用 rest-framework-jwt 进行身份认证]
 > * [X] [swagger 文档](https://github.com/BillWang139967/zabbix_manager_web/wiki/swagger)------可不配置
-> * [ ] [angularjs](https://github.com/BillWang139967/zabbix_manager_web/wiki/vue)
+> * [ ] [angularjs](https://github.com/BillWang139967/zabbix_manager_web/wiki/angularjs)
 > * [ ] [vue](https://github.com/BillWang139967/zabbix_manager_web/wiki/vue) 
 
