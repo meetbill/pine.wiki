@@ -1,4 +1,4 @@
-## angularjs
+## angularjs[1.6.8]
 <!-- vim-markdown-toc GFM -->
 * [1 下载](#1-下载)
 * [2 配置](#2-配置)
