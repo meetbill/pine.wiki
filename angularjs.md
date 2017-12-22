@@ -1,17 +1,52 @@
-## template 模板引擎与路径设置
+## angularjs
+<!-- vim-markdown-toc GFM -->
+* [1 下载](#1-下载)
+* [2 配置](#2-配置)
+    * [2.1 template 输出网页](#21-template-输出网页)
+        * [2.1.1 django url 配置](#211-django-url-配置)
+        * [2.1.2 设置 template 目录](#212-设置-template-目录)
+        * [2.1.3 编写 html 文件](#213-编写-html-文件)
+        * [2.1.4 查看运行效果](#214-查看运行效果)
 
-作为一个 Web 框架，Django 需要一个方便的方式来生成动态的 HTML。最常见的方法依赖于模板。模板包含所需的 HTML 输出的静态部分以及一些特殊的语法描述如何插入动态内容。
+<!-- vim-markdown-toc -->
+路由、模板交给 angular 处理
 
-Django 框架后端默认支持自生内置的一套模板系统 DTL(Django Template Language) 和 有名的 Jinja2 模板系统。当然，也可以从第三方模块中之前其他模板系统。如果没有特殊要求，建议使用 Django 自带的 DTL 模板系统，这也是 django 1.8 之前唯一的内置选项。
+`注` 以下实践记录中
+> * 新加的记录后面加着`##`
+> * 修改的记录后面加着`#*`
 
-TEMPLATE 默认配置
+## 1 下载
+[angularjs 下载](https://code.angularjs.org/)
 
-settings.py:
+## 2 配置
+### 2.1 template 输出网页
+#### 2.1.1 django url 配置
+
+例子：project/zabbix_manager_web/urls.py
+
+```
+from django.conf.urls import url,include
+from django.contrib import admin
+
+from django.views.generic import TemplateView ##
+
+urlpatterns = [
+    url(r'^admin/', admin.site.urls),
+    url(r'^api/', include('api.urls')),
+    url(r'^$', TemplateView.as_view(template_name='index.html')),##
+]
+```
+#### 2.1.2 设置 template 目录
+
+例子: project/zabbix_manager_web/settings.py
+
+在 settings.py 设置默认搜索 project 目录下的 templates 目录，并在 project 目录下创建 templates 目录
+
 ```
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [os.path.join(BASE_DIR, 'templates')],
+        'DIRS': [BASE_DIR+"/templates"], #*
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -24,7 +59,20 @@ TEMPLATES = [
     },
 ]
 ```
+#### 2.1.3 编写 html 文件
 
-> * BACKEND: 模板引擎类的 python 路径，内置的模板引擎分别有'django.template.backends.django.DjangoTemplates'和'django.template.backends.jinja2.Jinja2'
-> * DIRS: 模板引擎搜索模板的路径，如上，默认搜索 project 目录下的 templates 目录
-> * APP_DIRS: 告诉模板引擎是否搜索 app 目录下的 templates 目录。默认为 true，即是默认搜索 app 目录下的 templates 目录
+例子: project/templates/index.html
+
+```
+<html>
+<body>
+meetbill
+</body>
+</html>
+```
+
+#### 2.1.4 查看运行效果
+
+```
+#python manage.py runserver 0.0.0.0:8888
+```
