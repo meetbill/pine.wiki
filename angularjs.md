@@ -7,6 +7,11 @@
         * [2.1.2 设置 template 目录](#212-设置-template-目录)
         * [2.1.3 编写 html 文件](#213-编写-html-文件)
         * [2.1.4 查看运行效果](#214-查看运行效果)
+    * [2.2 前端文件引入 angularjs](#22-前端文件引入-angularjs)
+        * [2.2.1 设置静态文件目录](#221-设置静态文件目录)
+        * [2.2.2 前端文件引入 angularjs](#222-前端文件引入-angularjs)
+        * [2.2.3 查看运行效果](#223-查看运行效果)
+* [3 注意](#3-注意)
 
 <!-- vim-markdown-toc -->
 路由、模板交给 angular 处理
@@ -38,7 +43,7 @@ urlpatterns = [
 ```
 #### 2.1.2 设置 template 目录
 
-例子: project/zabbix_manager_web/settings.py
+例子：project/zabbix_manager_web/settings.py
 
 在 settings.py 设置默认搜索 project 目录下的 templates 目录，并在 project 目录下创建 templates 目录
 
@@ -61,7 +66,7 @@ TEMPLATES = [
 ```
 #### 2.1.3 编写 html 文件
 
-例子: project/templates/index.html
+例子：project/templates/index.html
 
 ```
 <html>
@@ -76,3 +81,62 @@ meetbill
 ```
 #python manage.py runserver 0.0.0.0:8888
 ```
+
+### 2.2 前端文件引入 angularjs
+
+#### 2.2.1 设置静态文件目录
+
+例子：project/zabbix_manager_web/settings.py 末尾添加如下，并在 project 目录下创建 static 目录
+```
+STATICFILES_DIRS = ( BASE_DIR + '/static',  )
+```
+#### 2.2.2 前端文件引入 angularjs
+
+(1) 将 angular 文件下载到 project/static/js/angular/angular.min.js
+
+(2) 编写 controller 文件 project/static/js/angular/controller.js
+
+```
+var app = angular.module("myApp", []);
+app.config(
+    function($interpolateProvider) {
+        $interpolateProvider.startSymbol('[[');
+        $interpolateProvider.endSymbol(']]');
+    })
+    .config(['$httpProvider', function($httpProvider) {
+        $httpProvider.defaults.xsrfCookieName = 'csrftoken';
+        $httpProvider.defaults.xsrfHeaderName = 'X-CSRFToken';
+}]);
+app.controller("myCtrl", function($scope) {
+    $scope.name = "wangbin";
+});
+
+```
+(3) 编写 html 文件 project/templates/index.html
+
+```
+<html>
+<head>
+<meta charset="utf-8">
+<script src="/static/js/angular/angular.min.js"></script>
+<script src="/static/js/angular/controller.js"></script>
+</head>
+<body>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+    <p>名字 : <input type="text" ng-model="name"></p>
+    <h1>Hello [[ name ]]</h1>
+</div>
+
+</body>
+</html>
+```
+#### 2.2.3 查看运行效果
+
+```
+#python manage.py runserver 0.0.0.0:8888
+```
+
+## 3 注意
+
+django 模板默认使用的是{{}}，AngularJS 默认也是{{}}，两者冲突了，代码里 app.config 将 AngularJS 规则改为 [[]]，解决了冲突
