@@ -7,7 +7,7 @@
 > * [ ] [使用 rest-framework-jwt 进行身份认证]
 > * [X] [swagger 文档](https://github.com/BillWang139967/zabbix_manager_web/wiki/swagger)------可不配置
 > * [X] [angularjs](https://github.com/BillWang139967/zabbix_manager_web/wiki/angularjs)
-> * [ ] [bootstrap](https://github.com/BillWang139967/zabbix_manager_web/wiki/bootstrap)
+> * [X] [bootstrap](https://github.com/BillWang139967/zabbix_manager_web/wiki/bootstrap)
 > * [ ] [vue](https://github.com/BillWang139967/zabbix_manager_web/wiki/vue) 
 
 ## 其他
