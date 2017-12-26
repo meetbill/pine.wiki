@@ -147,3 +147,10 @@ ng-app 指令定义一个 AngularJS 应用程序。
 ng-model 指令把元素值（比如输入域的值）绑定到应用程序。
 ng-bind 指令把应用程序数据绑定到 HTML 视图。
 ```
+
+AngularJS 应用组成如下：
+> * View(视图), 即 HTML。
+> * Model(模型), 当前视图中可用的数据。
+> * Controller(控制器), 即 JavaScript 函数，可以添加或修改属性。
+
+scope 是模型。scope 是一个 JavaScript 对象，带有属性和方法，这些属性和方法可以在视图和控制器中使用。
