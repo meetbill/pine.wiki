@@ -140,3 +140,10 @@ app.controller("myCtrl", function($scope) {
 ## 3 注意
 
 django 模板默认使用的是{{}}，AngularJS 默认也是{{}}，两者冲突了，代码里 app.config 将 AngularJS 规则改为 [[]]，解决了冲突
+
+## 4 angualr js 笔记
+```
+ng-app 指令定义一个 AngularJS 应用程序。
+ng-model 指令把元素值（比如输入域的值）绑定到应用程序。
+ng-bind 指令把应用程序数据绑定到 HTML 视图。
+```
