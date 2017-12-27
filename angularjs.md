@@ -162,3 +162,4 @@ scope 是模型。scope 是一个 JavaScript 对象，带有属性和方法，�
 ```
 从1.2版本开始，AngularJS将ngRoutes从核心代码中剥离出来成为独立的模块。我们需要安装并引用它，才能够在AngularJS应用中正常地使用路由功能
 ```
+> * angular-route.js。
