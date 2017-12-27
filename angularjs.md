@@ -154,3 +154,5 @@ AngularJS 应用组成如下：
 > * Controller(控制器), 即 JavaScript 函数，可以添加或修改属性。
 
 scope 是模型。scope 是一个 JavaScript 对象，带有属性和方法，这些属性和方法可以在视图和控制器中使用。
+
+用 routeProvider 发挥出浏览器历史导航
