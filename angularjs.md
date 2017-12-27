@@ -160,7 +160,7 @@ AngularJS 应用组成如下：
 scope 是模型。scope 是一个 JavaScript 对象，带有属性和方法，这些属性和方法可以在视图和控制器中使用。
 
 ### 4.2 多视图
-用 routeProvider 发挥出浏览器历史导航
+用 routeProvider 将视图分解成布局和模板视图，并且根据用户当前访问的 URL 来展示对应的视图。
 
 ```
 从1.2版本开始，AngularJS将ngRoutes从核心代码中剥离出来成为独立的模块。我们需要安装并引用它，才能够在AngularJS应用中正常地使用路由功能
