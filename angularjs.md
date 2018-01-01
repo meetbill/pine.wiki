@@ -14,6 +14,7 @@
     * [2.3 routeProvider 多视图](#23-routeprovider-多视图)
         * [2.3.1 前端文件引入 angularjs-route](#231-前端文件引入-angularjs-route)
         * [2.3.2 修改 js 文件](#232-修改-js-文件)
+        * [2.3.3 查看运行效果](#233-查看运行效果)
 * [3 注意](#3-注意)
 * [4 angualr js 笔记](#4-angualr-js-笔记)
     * [4.1 基础](#41-基础)
@@ -208,6 +209,12 @@ app.config(['$routeProvider', function($routeProvider){
         });
 }]);  
 ```
+#### 2.3.3 查看运行效果
+
+```
+#python manage.py runserver 0.0.0.0:8888
+```
+浏览器访问 `http://IP:8888/#!/main` 查看运行效果，同时可以切换至`http://IP:8888/#!/cats`查看其他视图
 
 
 ## 3 注意
