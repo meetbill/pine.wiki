@@ -11,10 +11,14 @@
         * [2.2.1 设置静态文件目录](#221-设置静态文件目录)
         * [2.2.2 前端文件引入 angularjs](#222-前端文件引入-angularjs)
         * [2.2.3 查看运行效果](#223-查看运行效果)
+    * [2.3 routeProvider 多视图](#23-routeprovider-多视图)
+        * [2.3.1 前端文件引入 angularjs-route](#231-前端文件引入-angularjs-route)
+        * [2.3.2 修改 js 文件](#232-修改-js-文件)
 * [3 注意](#3-注意)
 * [4 angualr js 笔记](#4-angualr-js-笔记)
     * [4.1 基础](#41-基础)
     * [4.2 多视图](#42-多视图)
+    * [4.3 调试](#43-调试)
 
 <!-- vim-markdown-toc -->
 路由、模板交给 angular 处理
@@ -139,6 +143,72 @@ app.controller("myCtrl", function($scope) {
 ```
 #python manage.py runserver 0.0.0.0:8888
 ```
+### 2.3 routeProvider 多视图
+
+#### 2.3.1 前端文件引入 angularjs-route
+(1) 编写 html 文件 project/templates/index.html
+> * 增加 angular-route js 文件
+> * 增加 ng-view 标签
+```
+<!DOCTYPE html>
+<html  ng-app="myApp">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="static/mylib/bootstrap/css/bootstrap.min.css">
+<script type="text/javascript" src="static/mylib/angular/angular.min.js"></script>
+<script type="text/javascript" src="static/mylib/angular/angular-route.min.js"></script>
+<script type="text/javascript" src="static/js/controller.js"></script>
+<script type="text/javascript" src="static/js/directives.js"></script>
+</head>
+<body>
+<div class="container">   
+	<div ng-view></div>   
+</div>                    
+
+<script type="text/javascript" src="static/mylib/jquery/jquery.min.js"></script>
+<script type="text/javascript" src="static/mylib/bootstrap/js/bootstrap.min.js"></script>
+</body>
+</html>
+```
+#### 2.3.2 修改 js 文件
+
+编写 controller 文件 project/static/js/angular/controller.js
+
+```
+var app = angular.module('myApp', ['ngRoute']);
+
+app.controller('RootCtrl', ['$scope', function($scope){
+    $scope.title = "Home Page";
+}]);
+app.controller('CatsCtrl', ['$scope', function($scope){
+    $scope.title = "Cats Page";
+}]);
+
+app.config(
+    function($interpolateProvider) {  
+        $interpolateProvider.startSymbol('[[');  
+        $interpolateProvider.endSymbol(']]');  
+});
+app.config(['$httpProvider', function($httpProvider) {  
+        $httpProvider.defaults.xsrfCookieName = 'csrftoken';  
+        $httpProvider.defaults.xsrfHeaderName = 'X-CSRFToken';  
+}]);
+app.config(['$routeProvider', function($routeProvider){
+    $routeProvider
+        .when('/main', {
+            controller : 'RootCtrl',
+            template : '<h1>xxxxxxxxxxxxxx[[title]]</h1>'
+        })
+        .when('/cats', {
+            controller : 'CatsCtrl',
+            template : '<h1>kkkkkkkkkkkkkkkkk[[title]]</h1>'
+        })
+        .otherwise({
+            redirectTo : '/main'
+        });
+}]);  
+```
+
 
 ## 3 注意
 
@@ -169,10 +239,10 @@ scope 是模型。scope 是一个 JavaScript 对象，带有属性和方法，�
 ### 4.3 调试
 
 ```
-      console.log('click');
-      $log.log('value=='+$scope.mob);
-      $log.info('value=='+$scope.mob);
-      $log.warn('value=='+$scope.mob);
-      $log.error('value=='+$scope.mob);
-      $log.debug('value=='+$scope.mob);
+console.log('click');
+$log.log('value=='+$scope.mob);
+$log.info('value=='+$scope.mob);
+$log.warn('value=='+$scope.mob);
+$log.error('value=='+$scope.mob);
+$log.debug('value=='+$scope.mob);
 ```
