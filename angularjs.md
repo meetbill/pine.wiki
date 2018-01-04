@@ -223,6 +223,8 @@ app.config(['$routeProvider', function($routeProvider){
 
 #### 2.4.1 routeProvider 配置  templateUrl 原理
 
+【2018年1月4日】
+
 根据 django 的 STATIC_URL 设置进行配置多视图 html
 ```
 如：
@@ -270,4 +272,3 @@ $log.warn('value=='+$scope.mob);
 $log.error('value=='+$scope.mob);
 $log.debug('value=='+$scope.mob);
 ```
-
