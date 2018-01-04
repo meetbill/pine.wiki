@@ -262,6 +262,17 @@ scope 是模型。scope 是一个 JavaScript 对象，带有属性和方法，�
 从 1.2 版本开始，AngularJS 将 ngRoutes 从核心代码中剥离出来成为独立的模块。我们需要安装并引用它，才能够在 AngularJS 应用中正常地使用路由功能
 ```
 > * angular-route.js。
+
+```
+$routeProvider.when(url,{
+    template:string, //在ng-view中插入简单的html内容
+    templateUrl:string, //在ng-view中插入html模版文件
+    controller:string,function / array, //在当前模版上执行的controller函数
+    controllerAs:string, //为controller指定别名
+    redirectTo:string,function, //重定向的地址
+    resolve:object<key,function> //指定当前controller所依赖的其他模块
+});
+```
 ### 4.3 调试
 
 ```
