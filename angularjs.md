@@ -15,6 +15,8 @@
         * [2.3.1 前端文件引入 angularjs-route](#231-前端文件引入-angularjs-route)
         * [2.3.2 修改 js 文件](#232-修改-js-文件)
         * [2.3.3 查看运行效果](#233-查看运行效果)
+    * [2.4 routeProvider 使用 templateUrl 进行多视图](#24-routeprovider-使用-templateurl-进行多视图)
+        * [2.4.1 routeProvider 配置  templateUrl 原理](#241-routeprovider-配置--templateurl-原理)
 * [3 注意](#3-注意)
 * [4 angualr js 笔记](#4-angualr-js-笔记)
     * [4.1 基础](#41-基础)
@@ -162,9 +164,9 @@ app.controller("myCtrl", function($scope) {
 <script type="text/javascript" src="static/js/directives.js"></script>
 </head>
 <body>
-<div class="container">   
-	<div ng-view></div>   
-</div>                    
+<div class="container">
+    <div ng-view></div>
+</div>
 
 <script type="text/javascript" src="static/mylib/jquery/jquery.min.js"></script>
 <script type="text/javascript" src="static/mylib/bootstrap/js/bootstrap.min.js"></script>
@@ -186,13 +188,13 @@ app.controller('CatsCtrl', ['$scope', function($scope){
 }]);
 
 app.config(
-    function($interpolateProvider) {  
-        $interpolateProvider.startSymbol('[[');  
-        $interpolateProvider.endSymbol(']]');  
+    function($interpolateProvider) {
+        $interpolateProvider.startSymbol('[[');
+        $interpolateProvider.endSymbol(']]');
 });
-app.config(['$httpProvider', function($httpProvider) {  
-        $httpProvider.defaults.xsrfCookieName = 'csrftoken';  
-        $httpProvider.defaults.xsrfHeaderName = 'X-CSRFToken';  
+app.config(['$httpProvider', function($httpProvider) {
+        $httpProvider.defaults.xsrfCookieName = 'csrftoken';
+        $httpProvider.defaults.xsrfHeaderName = 'X-CSRFToken';
 }]);
 app.config(['$routeProvider', function($routeProvider){
     $routeProvider
@@ -207,7 +209,7 @@ app.config(['$routeProvider', function($routeProvider){
         .otherwise({
             redirectTo : '/main'
         });
-}]);  
+}]);
 ```
 #### 2.3.3 查看运行效果
 
@@ -216,6 +218,21 @@ app.config(['$routeProvider', function($routeProvider){
 ```
 浏览器访问 `http://IP:8888/#!/main` 查看运行效果，同时可以切换至`http://IP:8888/#!/cats`查看其他视图
 
+### 2.4 routeProvider 使用 templateUrl 进行多视图
+
+
+#### 2.4.1 routeProvider 配置  templateUrl 原理
+
+根据 django 的 STATIC_URL 设置进行配置多视图 html
+```
+如：
+比如我的一个 html 文件的本地地址为 /home/mysite/common_static/partials/main.html
+Django 中的设置如：STATIC_URL = '/static/'
+
+浏览器上输入： http://192.168.1.2:8000/static/partials/main.html 那么就相当与访问 /home/mysite/common_static/partials/main.html
+
+故而: 在 2.3 的基础上，将 template 修改为 templateUrl 同时配置对应的 html 文件位置即可，即 'static/partials/main.html'
+```
 
 ## 3 注意
 
@@ -230,9 +247,9 @@ ng-bind 指令把应用程序数据绑定到 HTML 视图。
 ```
 
 AngularJS 应用组成如下：
-> * View(视图), 即 HTML。
-> * Model(模型), 当前视图中可用的数据。
-> * Controller(控制器), 即 JavaScript 函数，可以添加或修改属性。
+> * View（视图）, 即 HTML。
+> * Model（模型）, 当前视图中可用的数据。
+> * Controller（控制器）, 即 JavaScript 函数，可以添加或修改属性。
 
 scope 是模型。scope 是一个 JavaScript 对象，带有属性和方法，这些属性和方法可以在视图和控制器中使用。
 
@@ -240,7 +257,7 @@ scope 是模型。scope 是一个 JavaScript 对象，带有属性和方法，�
 用 routeProvider 将视图分解成布局和模板视图，并且根据用户当前访问的 URL 来展示对应的视图。
 
 ```
-从1.2版本开始，AngularJS将ngRoutes从核心代码中剥离出来成为独立的模块。我们需要安装并引用它，才能够在AngularJS应用中正常地使用路由功能
+从 1.2 版本开始，AngularJS 将 ngRoutes 从核心代码中剥离出来成为独立的模块。我们需要安装并引用它，才能够在 AngularJS 应用中正常地使用路由功能
 ```
 > * angular-route.js。
 ### 4.3 调试
@@ -253,3 +270,4 @@ $log.warn('value=='+$scope.mob);
 $log.error('value=='+$scope.mob);
 $log.debug('value=='+$scope.mob);
 ```
+
