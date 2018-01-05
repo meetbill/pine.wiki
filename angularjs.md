@@ -299,4 +299,5 @@ $scope.xxx=ooo;
 ```
 ## 6 常见错误说明
 
-> * $injector:unpr] 注入错误
+> * [$injector:unpr] 注入错误
+> * [$injector:modulerr] 模块注入错误
