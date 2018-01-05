@@ -283,3 +283,17 @@ $log.warn('value=='+$scope.mob);
 $log.error('value=='+$scope.mob);
 $log.debug('value=='+$scope.mob);
 ```
+## 5 常见问题
+### 5.1 controller 不能写成全局
+angularjs 1.2和1.3controller写法不一样
+```
+1.2 controller可以写成function OrderListCtrl($scope){
+$scope.xxx=ooo;
+
+}
+
+1.3要这样写 ngApp.controller(“OrderListCrl”,function($scope){
+$scope.xxx=ooo;
+
+});
+```
