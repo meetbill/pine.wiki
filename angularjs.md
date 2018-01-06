@@ -33,6 +33,8 @@
 ## 1 下载
 [angularjs 下载](https://code.angularjs.org/)
 
+或者百度静态资源库
+
 ## 2 配置
 ### 2.1 template 输出网页
 #### 2.1.1 django url 配置
