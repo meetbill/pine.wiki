@@ -17,11 +17,18 @@
         * [2.3.3 查看运行效果](#233-查看运行效果)
     * [2.4 routeProvider 使用 templateUrl 进行多视图](#24-routeprovider-使用-templateurl-进行多视图)
         * [2.4.1 routeProvider 配置  templateUrl 原理](#241-routeprovider-配置--templateurl-原理)
+        * [2.4.1 routeProvider 配置  templateUrl 原理](#241-routeprovider-配置--templateurl-原理-1)
+    * [2.5 AngularJS 指令实现导航菜单与主页面分离同时实现切换功能](#25-angularjs-指令实现导航菜单与主页面分离同时实现切换功能)
+        * [2.5.1 新增指令 navbar](#251-新增指令-navbar)
+        * [2.5.2 实现导航菜单点击切换选中时高亮状态](#252-实现导航菜单点击切换选中时高亮状态)
 * [3 注意](#3-注意)
 * [4 angualr js 笔记](#4-angualr-js-笔记)
     * [4.1 基础](#41-基础)
     * [4.2 多视图](#42-多视图)
     * [4.3 调试](#43-调试)
+* [5 常见问题](#5-常见问题)
+    * [5.1 controller 不能写成全局](#51-controller-不能写成全局)
+* [6 常见错误说明](#6-常见错误说明)
 
 <!-- vim-markdown-toc -->
 路由、模板交给 angular 处理
@@ -236,6 +243,69 @@ Django 中的设置如：STATIC_URL = '/static/'
 浏览器上输入： http://192.168.1.2:8000/static/partials/main.html 那么就相当与访问 /home/mysite/common_static/partials/main.html
 
 故而: 在 2.3 的基础上，将 template 修改为 templateUrl 同时配置对应的 html 文件位置即可，即 'static/partials/main.html'
+```
+
+#### 2.4.1 routeProvider 配置  templateUrl 原理
+
+【2018年1月4日】
+
+根据 django 的 STATIC_URL 设置进行配置多视图 html
+```
+如：
+比如我的一个 html 文件的本地地址为 /home/mysite/common_static/partials/main.html
+Django 中的设置如：STATIC_URL = '/static/'
+
+浏览器上输入： http://192.168.1.2:8000/static/partials/main.html 那么就相当与访问 /home/mysite/common_static/partials/main.html
+
+故而: 在 2.3 的基础上，将 template 修改为 templateUrl 同时配置对应的 html 文件位置即可，即 'static/partials/main.html'
+```
+### 2.5 AngularJS 指令实现导航菜单与主页面分离同时实现切换功能
+
+#### 2.5.1 新增指令 navbar 
+
+这个指令是导航栏
+
+编写指令文件 project/static/js/angular/directives.js
+
+```
+var directives = angular.module('cloudview.directives', []);
+directives.directive('navbar', function(){
+    return {
+        restrict: 'A',
+        transclude: true,
+        scope: {},
+        template: '<div class="navbar navbar-inverse navbar-fixed-top">\
+                <div class="container">\
+                    <a class="navbar-brand" href="#!/main">CloudView</a>\
+                    <div class="navbar-collapse collapse">\
+                        <ul class="nav navbar-nav">\
+                            <li ng-class="{ active:\'main\'== $root.currentItem }"><a href="#!/main">首页</a></li>\
+                            <li ng-class="{ active:\'service\'== $root.currentItem }"><a href="#!/service">服务管理</a></li>\
+                            <li ng-class="{ active:\'utils\'== $root.currentItem }"><a href="#!/utils">系统工具</a></li>\
+                        </ul>\
+                        <ul class="nav navbar-nav navbar-right">\
+                            <li ng-class="{ active:\'setting\'== $root.currentItem }"><a href="#!/setting">设置</a></li>\
+                            <li class="divider-vertical"></li>\
+                            <li ng-class="{ active:\'setting\'== $root.currentItem }"><a href="#!/logout">退出</a></li>\
+                        </ul>\
+                    </div>\
+                </div>\
+            </div>',
+        replace: true
+    };
+});
+```
+
+html 中使用此指令
+```
+<div navbar ></div>
+```
+#### 2.5.2 实现导航菜单点击切换选中时高亮状态
+
+通过 controller 中的  $rootScope.currentItem 与 特定菜单进行比较，以确定此菜单状态
+
+```
+tscope设置的变量在所有controller里面都是可以直接用{{$root.变量名}}来显示的，当然也可以赋值给$scope.
 ```
 
 ## 3 注意
