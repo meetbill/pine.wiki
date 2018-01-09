@@ -26,6 +26,8 @@
     * [4.1 基础](#41-基础)
     * [4.2 多视图](#42-多视图)
     * [4.3 调试](#43-调试)
+    * [4.4 变量](#44-变量)
+        * [location](#location)
 * [5 常见问题](#5-常见问题)
     * [5.1 controller 不能写成全局](#51-controller-不能写成全局)
 * [6 常见错误说明](#6-常见错误说明)
@@ -358,6 +360,33 @@ $log.info('value=='+$scope.mob);
 $log.warn('value=='+$scope.mob);
 $log.error('value=='+$scope.mob);
 $log.debug('value=='+$scope.mob);
+```
+### 4.4 变量
+#### location
+
+```
+url = http://qiaole.sinaapp.com?#name=cccccc
+
+$location.absUrl();
+// http://qiaole.sinaapp.com?#name=cccccc
+
+$location.host();
+// qiaole.sinaapp.com
+
+$location.port();
+// 80
+
+$location.protocol();
+// http
+
+$location.url();
+// ?#name=cccccc
+
+// 获取url参数
+$location.search().name;
+// or
+$location.search()['name'];
+
 ```
 ## 5 常见问题
 ### 5.1 controller 不能写成全局
