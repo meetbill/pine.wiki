@@ -27,7 +27,9 @@
     * [4.2 多视图](#42-多视图)
     * [4.3 调试](#43-调试)
     * [4.4 变量](#44-变量)
-        * [location](#location)
+        * [4.4.1 location](#441-location)
+        * [4.4.2 resource](#442-resource)
+            * [不同的方式通过 resource 获取数据](#不同的方式通过-resource-获取数据)
 * [5 常见问题](#5-常见问题)
     * [5.1 controller 不能写成全局](#51-controller-不能写成全局)
 * [6 常见错误说明](#6-常见错误说明)
@@ -362,7 +364,7 @@ $log.error('value=='+$scope.mob);
 $log.debug('value=='+$scope.mob);
 ```
 ### 4.4 变量
-#### location
+#### 4.4.1 location
 
 ```
 url = http://qiaole.sinaapp.com?#name=cccccc
@@ -388,6 +390,82 @@ $location.search().name;
 $location.search()['name'];
 
 ```
+####  4.4.2 resource
+##### 不同的方式通过 resource 获取数据
+
+**html**
+```
+<div ng-app="app">
+  <div ng-controller="PromiseCtrl">
+      <h2>$resource().get()</h2>
+      <h3>Example 1 : The data directly returned by $resource().get()</h3>
+      <p>{{example1}}</p>
+      <h3>Example 2 : Success callback with $promise and then()</h3>
+      <p>{{example2}}</p>
+      <h3>Example 3 : Error callback with $promise and then()</h3>
+      <p>{{example3}}</p>
+      <h3>Example 4 : Success callback inside the get()</h3>
+      <p>{{example4}}</p>
+      <h3>Example 5 : Error callback inside the get()</h3>
+      <p>{{example5}}</p>
+  </div>
+</div>
+```
+**js**
+```
+angular.module('app', [ 'ngResource' ]).controller('PromiseCtrl', [ '$scope', '$resource', function($scope, $resource) {
+    var resource = $resource('/echo/json/:fakeOptionalParameter');
+    
+    $scope.example1 = resource.get();
+    
+    resource.get().$promise.then(function(value) {
+        $scope.example2 = value;
+    });
+    
+    resource.get({
+        fakeOptionalParameter : '/error'
+    }).$promise.then(null, function(value) {
+        $scope.example3 = value.status;
+    });
+    
+    resource.get(function(value) {
+        $scope.example4 = value;
+    });
+    
+    resource.get({
+        fakeOptionalParameter : '/error'
+    }, function(value) {
+    }, function(httpResponse) {
+        $scope.example5 = httpResponse.status;
+    });
+} ]);
+```
+
+**输出**
+```
+$resource().get()
+
+Example 1 : The data directly returned by $resource().get()
+
+{}
+
+Example 2 : Success callback with $promise and then()
+
+{}
+
+Example 3 : Error callback with $promise and then()
+
+404
+
+Example 4 : Success callback inside the get()
+
+{}
+
+Example 5 : Error callback inside the get()
+
+404
+```
+
 ## 5 常见问题
 ### 5.1 controller 不能写成全局
 angularjs 1.2和1.3controller写法不一样
