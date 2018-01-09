@@ -42,6 +42,10 @@
 
 或者百度静态资源库
 
+> * angular.min.js
+> * angular-route.min.js-----------路由
+> * angular-resource.min.js--------与后端 restful 接口进行交互
+
 ## 2 配置
 ### 2.1 template 输出网页
 #### 2.1.1 django url 配置
