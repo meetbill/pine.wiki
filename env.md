@@ -33,4 +33,7 @@ vim pine/settings.py 设置 ALLOWED_HOSTS = ["*"]
 ## 创建应用
 python manage.py startapp api
 vim pine/settings.py 添加 'api', 到 INSTALLED_APPS 列表中
+
+## static 目录和template 目录
+
 ```
