@@ -1,11 +1,4 @@
-## restful_api
-将 zabbix api restful 化
-
-zabbix_manager_web 的数据分为3类
-
-> * [X] 通过 API 获取的 zabbix 数据
-> * [ ] 存储在 django 数据库中的数据
-> * [ ] 存储在 zabbix 的 mysql 中的数据
+## 将 zabbix api restful 化
 
 <!-- vim-markdown-toc GFM -->
 * [1 rest_framework](#1-rest_framework)
