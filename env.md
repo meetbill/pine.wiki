@@ -24,13 +24,13 @@ pip list
 pip install django==1.11
 
 ## 创建项目
-django-admin startproject zabbix_manager_web
-cd zabbix_manager_web/
+django-admin startproject pine
+cd pine/
 
 ## 设置权限
-vim zabbix_manager_web/settings.py 设置 ALLOWED_HOSTS = ["*"]
+vim pine/settings.py 设置 ALLOWED_HOSTS = ["*"]
 
 ## 创建应用
 python manage.py startapp api
-vim zabbix_manager_web/settings.py 添加 'api', 到 INSTALLED_APPS 列表中
+vim pine/settings.py 添加 'api', 到 INSTALLED_APPS 列表中
 ```
