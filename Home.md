@@ -10,7 +10,8 @@
 > * [X] [angularjs](https://github.com/BillWang139967/pine/wiki/angularjs)
 > * [X] [bootstrap](https://github.com/BillWang139967/pine/wiki/bootstrap)
 > * [ ] [vue](https://github.com/BillWang139967/pine/wiki/vue) 
-
+## todo
+[todo](https://github.com/BillWang139967/pine/wiki/todo) 
 ## 其他
 
 [django 基础](https://github.com/BillWang139967/django_admin/wiki)
