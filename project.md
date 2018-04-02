@@ -9,7 +9,7 @@
 │   └── mylib【静态资源库】
 ├── templates
 │   └── index.html
-└── zabbix_manager_web
+└── pine
     ├── __init__.py
     ├── settings.py
     ├── urls.py
