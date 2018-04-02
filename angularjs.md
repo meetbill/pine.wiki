@@ -17,7 +17,7 @@
         * [2.3.3 查看运行效果](#233-查看运行效果)
     * [2.4 routeProvider 使用 templateUrl 进行多视图](#24-routeprovider-使用-templateurl-进行多视图)
         * [2.4.1 routeProvider 配置  templateUrl 原理](#241-routeprovider-配置--templateurl-原理)
-        * [2.4.1 routeProvider 配置  templateUrl 原理](#241-routeprovider-配置--templateurl-原理-1)
+        * [2.4.1 routeProvider 配置 templateUrl 原理](#241-routeprovider-配置-templateurl-原理)
     * [2.5 AngularJS 指令实现导航菜单与主页面分离同时实现切换功能](#25-angularjs-指令实现导航菜单与主页面分离同时实现切换功能)
         * [2.5.1 新增指令 navbar](#251-新增指令-navbar)
         * [2.5.2 实现导航菜单点击切换选中时高亮状态](#252-实现导航菜单点击切换选中时高亮状态)
@@ -30,9 +30,10 @@
         * [4.4.1 location](#441-location)
         * [4.4.2 resource](#442-resource)
             * [不同的方式通过 resource 获取数据](#不同的方式通过-resource-获取数据)
-* [5 常见问题](#5-常见问题)
-    * [5.1 controller 不能写成全局](#51-controller-不能写成全局)
-* [6 常见错误说明](#6-常见错误说明)
+* [5 日常使用技巧](#5-日常使用技巧)
+* [6 常见问题](#6-常见问题)
+    * [6.1 controller 不能写成全局](#61-controller-不能写成全局)
+* [7 常见错误说明](#7-常见错误说明)
 
 <!-- vim-markdown-toc -->
 路由、模板交给 angular 处理
@@ -253,7 +254,7 @@ Django 中的设置如：STATIC_URL = '/static/'
 故而: 在 2.3 的基础上，将 template 修改为 templateUrl 同时配置对应的 html 文件位置即可，即 'static/partials/main.html'
 ```
 
-#### 2.4.1 routeProvider 配置  templateUrl 原理
+#### 2.4.1 routeProvider 配置 templateUrl 原理
 
 【2018年1月4日】
 
@@ -444,30 +445,109 @@ angular.module('app', [ 'ngResource' ]).controller('PromiseCtrl', [ '$scope', '$
 **输出**
 ```
 $resource().get()
-
 Example 1 : The data directly returned by $resource().get()
-
 {}
 
 Example 2 : Success callback with $promise and then()
-
 {}
 
 Example 3 : Error callback with $promise and then()
-
 404
 
 Example 4 : Success callback inside the get()
-
 {}
 
 Example 5 : Error callback inside the get()
-
 404
 ```
+## 5 日常使用技巧
 
-## 5 常见问题
-### 5.1 controller 不能写成全局
+```
+<!DOCTYPE html>
+<html lang="en" ng-app="myapp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="https://cdn.bootcss.com/angular.js/1.6.4/angular.min.js"></script>
+</head>
+<body>
+    <table ng-controller="repeatController" border="1">
+        <thead>
+            <td>年级</td>
+            <td>姓名</td>
+            <td>年龄</td>
+        </thead>
+        <tbody>
+            <tr ng-repeat-start="group in list">
+                <td rowspan="{{group.item.length}}">{{group.nian}}</td>
+                <td>{{group.item[0].name}}</td>
+                <td>{{group.item[0].age}}</td>
+            </tr>
+            <tr ng-repeat-end ng-repeat="single in group.item" ng-hide="$first">
+                <td>{{single.name}}</td>
+                <td>{{single.age}}</td>
+            </tr>
+        </tbody>
+    </table>
+
+
+    <script>
+        var data = [
+            {
+                "nian": "一年级",
+                "item": [
+                    {
+                        "name": "张三",
+                        "age": "23"
+                    },
+                    {
+                        "name": "张三",
+                        "age": "23"
+                    }
+                ]
+            },
+            {
+                "nian": "二年级",
+                "item": [
+                    {
+                        "name": "张三",
+                        "age": "23"
+                    },
+                    {
+                        "name": "张三",
+                        "age": "23"
+                    }
+                ]
+            },
+            {
+                "nian": "三年级",
+                "item": [
+                    {
+                        "name": "张三",
+                        "age": "23"
+                    },
+                    {
+                        "name": "张三",
+                        "age": "23"
+                    }
+                ]
+            }
+        ];
+        repeatController = function ($scope){
+            $scope.list = data;
+        }
+        repeatController.$inject = ['$scope'];
+        angular.module('myapp',[]).controller('repeatController',repeatController);
+    </script>
+</body>
+</html>
+```
+其中 `$first` 是去掉循环中的第一个元素，因为上面已经有了第一个元素了，不设置此项将会排版错误和第一个元素显示两行
+
+## 6 常见问题
+### 6.1 controller 不能写成全局
 angularjs 1.2和1.3controller写法不一样
 ```
 1.2 controller可以写成function OrderListCtrl($scope){
@@ -480,7 +560,7 @@ $scope.xxx=ooo;
 
 });
 ```
-## 6 常见错误说明
+## 7 常见错误说明
 
 > * [$injector:unpr] 注入错误
 > * [$injector:modulerr] 模块注入错误
