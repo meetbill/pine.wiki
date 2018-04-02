@@ -31,6 +31,7 @@
         * [4.4.2 resource](#442-resource)
             * [不同的方式通过 resource 获取数据](#不同的方式通过-resource-获取数据)
 * [5 日常使用技巧](#5-日常使用技巧)
+    * [5.1 使用 ng-repeat-start 指令合并单元格](#51-使用-ng-repeat-start-指令合并单元格)
 * [6 常见问题](#6-常见问题)
     * [6.1 controller 不能写成全局](#61-controller-不能写成全局)
 * [7 常见错误说明](#7-常见错误说明)
@@ -461,6 +462,7 @@ Example 5 : Error callback inside the get()
 404
 ```
 ## 5 日常使用技巧
+### 5.1 使用 ng-repeat-start 指令合并单元格
 
 ```
 <!DOCTYPE html>
