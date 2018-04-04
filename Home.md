@@ -3,7 +3,7 @@
 > * [项目结构](https://github.com/meetbill/pine/wiki/project)
 ## 实践记录
 > * [X] [环境安装](https://github.com/meetbill/pine/wiki/env)
->   * [ ] [static](https://github.com/meetbill/pine/wiki/static)
+>   * [X] [static](https://github.com/meetbill/pine/wiki/static)
 > * [X] [restful api](https://github.com/meetbill/pine/wiki/restful_api)
 >   * [ ] [使用 rest-framework-jwt 进行身份认证]
 >   * [ ] [login](https://github.com/meetbill/pine/wiki/login)
