@@ -1,8 +1,8 @@
 ## django 静态文件的配置说明
 <!-- vim-markdown-toc GFM -->
-* [1.STATIC_ROOT](#1static_root)
-* [2.STATICFILES_DIRS](#2staticfiles_dirs)
-* [3.STATIC_URL](#3static_url)
+* [1.STATIC_ROOT 此目录用于发布程序时使用](#1static_root-此目录用于发布程序时使用)
+* [2.STATICFILES_DIRS 此目录用于开发调试时使用](#2staticfiles_dirs-此目录用于开发调试时使用)
+* [3.STATIC_URL 用于 URL 访问静态文件](#3static_url-用于-url-访问静态文件)
 
 <!-- vim-markdown-toc -->
 
@@ -25,17 +25,17 @@ STATICFILES_DIRS = (
     os.path.join(BASE_DIR, 'common_static'),
 )
 ```
-## 1.STATIC_ROOT
+## 1.STATIC_ROOT 此目录用于发布程序时使用
 
-STATIC_ROOT 是在部署静态文件时 (pyhtonmanage.pycollectstatic) 所有的静态文静聚合的目录，STATIC_ROOT 要写成绝对地址，在这里，比如我的项目 mysite 是 /home/mysite/
-那么 STATIC_ROOT 为 /home/mysite/collect_static/
+STATIC_ROOT 是在部署静态文件时 (pyhtonmanage.pycollectstatic) 所有的静态文静聚合的目录，STATIC_ROOT 要写成绝对地址，
+
 当部署项目时，在终端输入：
 ```
 python manage.py collectstatic
 ```
 django 会把所有的 static 文件都复制到 STATIC_ROOT 文件夹下
 
-## 2.STATICFILES_DIRS
+## 2.STATICFILES_DIRS 此目录用于开发调试时使用
 
 STATIC_ROOT 是在部署的时候才发挥作用，而实际情况下，静态文件的一般安放位置有两种：
 
@@ -50,7 +50,7 @@ STATICFILES_DIRS = (
 ```
 STATICFILES_DIRS 告诉 django, 首先到 STATICFILES_DIRS 里面寻找静态文件，其次再到各个 app 的 static 文件夹里面找（注意，django 查找静态文件是惰性查找，查找到第一个，就停止查找了）
 
-## 3.STATIC_URL
+## 3.STATIC_URL 用于 URL 访问静态文件
 
 那么到此为止，静态文件的机制就可以运作了，但是有一个问题，我能不能通过 url 直接访问我在项目中的静态文件呢，答案肯定是啦，但是，注意，你是在浏览器是访问，你不可能输入你的静态文件的本地绝对地址吧，比如我的一种图片的本地地址为 /home/mysite/common_static/myapp/photo.png 那么别人不可能在浏览器上直接输入：
 ```
