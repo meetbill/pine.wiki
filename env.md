@@ -37,3 +37,9 @@ vim pine/settings.py 添加 'api', 到 INSTALLED_APPS 列表中
 ## static 目录和template 目录
 
 ```
+### 2.1 时区和语言设置
+
+setting.py
+
+LANGUAGE_CODE = 'zh-Hans'
+TIME_ZONE = 'Asia/Shanghai'
