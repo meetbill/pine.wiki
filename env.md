@@ -41,5 +41,15 @@ vim pine/settings.py 添加 'api', 到 INSTALLED_APPS 列表中
 
 setting.py
 
-LANGUAGE_CODE = 'zh-Hans'
-TIME_ZONE = 'Asia/Shanghai'
+> * LANGUAGE_CODE = 'zh-Hans’
+> * TIME_ZONE = 'Asia/Shanghai’
+
+### 2.2 设置管理密码
+```
+// 初始化表
+python manage.py makemigrations
+python manage.py migrate
+// 创建管理用户	
+python manage.py createsuperuser
+(admin qwer1234)
+```
