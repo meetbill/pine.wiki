@@ -2,38 +2,39 @@
 <!-- vim-markdown-toc GFM -->
 * [1 下载](#1-下载)
 * [2 配置](#2-配置)
-    * [2.1 template 输出网页](#21-template-输出网页)
-        * [2.1.1 django url 配置](#211-django-url-配置)
-        * [2.1.2 设置 template 目录](#212-设置-template-目录)
-        * [2.1.3 编写 html 文件](#213-编写-html-文件)
-        * [2.1.4 查看运行效果](#214-查看运行效果)
-    * [2.2 前端文件引入 angularjs](#22-前端文件引入-angularjs)
-        * [2.2.1 设置静态文件目录](#221-设置静态文件目录)
-        * [2.2.2 前端文件引入 angularjs](#222-前端文件引入-angularjs)
-        * [2.2.3 查看运行效果](#223-查看运行效果)
-    * [2.3 routeProvider 多视图](#23-routeprovider-多视图)
-        * [2.3.1 前端文件引入 angularjs-route](#231-前端文件引入-angularjs-route)
-        * [2.3.2 修改 js 文件](#232-修改-js-文件)
-        * [2.3.3 查看运行效果](#233-查看运行效果)
-    * [2.4 routeProvider 使用 templateUrl 进行多视图](#24-routeprovider-使用-templateurl-进行多视图)
-        * [2.4.1 routeProvider 配置  templateUrl 原理](#241-routeprovider-配置--templateurl-原理)
-        * [2.4.1 routeProvider 配置 templateUrl 原理](#241-routeprovider-配置-templateurl-原理)
-    * [2.5 AngularJS 指令实现导航菜单与主页面分离同时实现切换功能](#25-angularjs-指令实现导航菜单与主页面分离同时实现切换功能)
-        * [2.5.1 新增指令 navbar](#251-新增指令-navbar)
-        * [2.5.2 实现导航菜单点击切换选中时高亮状态](#252-实现导航菜单点击切换选中时高亮状态)
+	* [2.1 template 输出网页](#21-template-输出网页)
+		* [2.1.1 django url 配置](#211-django-url-配置)
+		* [2.1.2 设置 template 目录](#212-设置-template-目录)
+		* [2.1.3 编写 html 文件](#213-编写-html-文件)
+		* [2.1.4 查看运行效果](#214-查看运行效果)
+	* [2.2 前端文件引入 angularjs](#22-前端文件引入-angularjs)
+		* [2.2.1 设置静态文件目录](#221-设置静态文件目录)
+		* [2.2.2 前端文件引入 angularjs](#222-前端文件引入-angularjs)
+		* [2.2.3 查看运行效果](#223-查看运行效果)
+	* [2.3 routeProvider 多视图](#23-routeprovider-多视图)
+		* [2.3.1 前端文件引入 angularjs-route](#231-前端文件引入-angularjs-route)
+		* [2.3.2 修改 js 文件](#232-修改-js-文件)
+		* [2.3.3 查看运行效果](#233-查看运行效果)
+	* [2.4 routeProvider 使用 templateUrl 进行多视图](#24-routeprovider-使用-templateurl-进行多视图)
+		* [2.4.1 routeProvider 配置  templateUrl 原理](#241-routeprovider-配置--templateurl-原理)
+		* [2.4.1 routeProvider 配置 templateUrl 原理](#241-routeprovider-配置-templateurl-原理)
+	* [2.5 AngularJS 指令实现导航菜单与主页面分离同时实现切换功能](#25-angularjs-指令实现导航菜单与主页面分离同时实现切换功能)
+		* [2.5.1 新增指令 navbar](#251-新增指令-navbar)
+		* [2.5.2 实现导航菜单点击切换选中时高亮状态](#252-实现导航菜单点击切换选中时高亮状态)
 * [3 注意](#3-注意)
 * [4 angualr js 笔记](#4-angualr-js-笔记)
-    * [4.1 基础](#41-基础)
-    * [4.2 多视图](#42-多视图)
-    * [4.3 调试](#43-调试)
-    * [4.4 变量](#44-变量)
-        * [4.4.1 location](#441-location)
-        * [4.4.2 resource](#442-resource)
-            * [不同的方式通过 resource 获取数据](#不同的方式通过-resource-获取数据)
+	* [4.1 基础](#41-基础)
+	* [4.2 多视图](#42-多视图)
+	* [4.3 调试](#43-调试)
+	* [4.4 变量](#44-变量)
+		* [4.4.1 location](#441-location)
+		* [4.4.2 resource](#442-resource)
+			* [不同的方式通过 resource 获取数据](#不同的方式通过-resource-获取数据)
 * [5 日常使用技巧](#5-日常使用技巧)
-    * [5.1 使用 ng-repeat-start 指令合并单元格](#51-使用-ng-repeat-start-指令合并单元格)
+	* [5.1 使用 ng-repeat-start 指令合并单元格](#51-使用-ng-repeat-start-指令合并单元格)
 * [6 常见问题](#6-常见问题)
-    * [6.1 controller 不能写成全局](#61-controller-不能写成全局)
+	* [6.1 controller 不能写成全局](#61-controller-不能写成全局)
+	* [6.2 输出字典中的 key](#62-输出字典中的-key)
 * [7 常见错误说明](#7-常见错误说明)
 
 <!-- vim-markdown-toc -->
@@ -271,7 +272,7 @@ Django 中的设置如：STATIC_URL = '/static/'
 ```
 ### 2.5 AngularJS 指令实现导航菜单与主页面分离同时实现切换功能
 
-#### 2.5.1 新增指令 navbar 
+#### 2.5.1 新增指令 navbar
 
 这个指令是导航栏
 
@@ -417,23 +418,23 @@ $location.search()['name'];
 ```
 angular.module('app', [ 'ngResource' ]).controller('PromiseCtrl', [ '$scope', '$resource', function($scope, $resource) {
     var resource = $resource('/echo/json/:fakeOptionalParameter');
-    
+
     $scope.example1 = resource.get();
-    
+
     resource.get().$promise.then(function(value) {
         $scope.example2 = value;
     });
-    
+
     resource.get({
         fakeOptionalParameter : '/error'
     }).$promise.then(null, function(value) {
         $scope.example3 = value.status;
     });
-    
+
     resource.get(function(value) {
         $scope.example4 = value;
     });
-    
+
     resource.get({
         fakeOptionalParameter : '/error'
     }, function(value) {
@@ -561,6 +562,13 @@ $scope.xxx=ooo;
 $scope.xxx=ooo;
 
 });
+```
+### 6.2 输出字典中的 key
+
+在 html 展示的时候
+```
+"(key,value) in dict" 即可输出 key
+"xxx in dict" 时，xxx 默认是 value
 ```
 ## 7 常见错误说明
 
