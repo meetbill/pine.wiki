@@ -1,12 +1,10 @@
-## 将 zabbix api restful 化
+## REST framework 框架
 
 <!-- vim-markdown-toc GFM -->
 
 * [1 rest_framework](#1-rest_framework)
-    * [1.1 基本概念](#11-基本概念)
-        * [Request 对象](#request-对象)
-        * [Response 对象](#response-对象)
-        * [Status Code 状态码](#status-code-状态码)
+    * [1.1 快速上手](#11-快速上手)
+    * [1.2 教程](#12-教程)
 * [2 安装 rest_framework](#2-安装-rest_framework)
     * [2.1 安装](#21-安装)
     * [2.2 配置](#22-配置)
@@ -17,19 +15,21 @@
 <!-- vim-markdown-toc -->
 
 ## 1 rest_framework
-### 1.1 基本概念
-#### Request 对象
-REST framework 引入了一个扩展 HttpRequest 的请求对象，提供了更灵活的请求解析，Request 对象的核心功能是 request.data 属性，它类似于 request.POST，但是对于 Web APIs 更实用
+### 1.1 快速上手
 
-> * request.POST  # 仅可处理表单数据，仅仅用于 post 请求。
-> * request.data  # 处理任意数据， 可供 'POST', 'PUT' and 'PATCH' 请求使用。
+> * [创建项目](https://github.com/meetbill/pine/wiki/rest_quickstart_project.md)
+> * [序列化](https://github.com/meetbill/pine/wiki/rest_quickstart_serializers.md)
+> * [视图](https://github.com/meetbill/pine/wiki/rest_quickstart_views.md)
+> * [路由](https://github.com/meetbill/pine/wiki/rest_quickstart_urls.md)
+> * [Settings](https://github.com/meetbill/pine/wiki/rest_quickstart_settings.md)
+> * [测试API](https://github.com/meetbill/pine/wiki/rest_quickstart_testing.md)
 
-#### Response 对象
-REST framework 也引入了一个 response 对象，它是一种 TemplateResponse 类型，它渲染文本内容，并根据内容决定返回给客户端的数据类型
+### 1.2 教程
 
-return Response(data)  # 通过客户端请求返回渲染的内容
-#### Status Code 状态码
-在你的视图中使用数字 http 状态码不利于阅读，它很容易让你不会注意到代码的错误，REST framework 为每个状态码提供了更加明确的标示，例如 HTTP_400_BAD_REQUEST 在 status 模块中，使用这个来代替数字是一个不错的方法
+> * [序列化](https://github.com/meetbill/pine/wiki/rest_tutorial_serialization.md)
+> * [Requests & Responses](https://github.com/meetbill/pine/wiki_rest_tutorial/req-resp.md)
+> * [类视图](https://github.com/meetbill/pine/wiki/rest_tutorial_classview.md)
+
 ## 2 安装 rest_framework
 ### 2.1 安装
 ```
