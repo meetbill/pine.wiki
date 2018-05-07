@@ -27,7 +27,7 @@
 ### 1.2 教程
 
 > * [序列化](https://github.com/meetbill/pine/wiki/rest_tutorial_serialization.md)
-> * [Requests & Responses](https://github.com/meetbill/pine/wiki_rest_tutorial/req-resp.md)
+> * [Requests & Responses](https://github.com/meetbill/pine/wiki/rest_tutorial_req-resp.md)
 > * [类视图](https://github.com/meetbill/pine/wiki/rest_tutorial_classview.md)
 > * [认证和权限](https://github.com/meetbill/pine/wiki/rest_tutorial_auth-perms.md)
 > * [关系和超链接](https://github.com/meetbill/pine/wiki/rest_tutorial_hyperlink.md)
