@@ -29,6 +29,10 @@
 > * [序列化](https://github.com/meetbill/pine/wiki/rest_tutorial_serialization.md)
 > * [Requests & Responses](https://github.com/meetbill/pine/wiki_rest_tutorial/req-resp.md)
 > * [类视图](https://github.com/meetbill/pine/wiki/rest_tutorial_classview.md)
+> * [认证和权限](https://github.com/meetbill/pine/wiki/rest_tutorial_auth-perms.md)
+> * [关系和超链接](https://github.com/meetbill/pine/wiki/rest_tutorial_hyperlink.md)
+> * [视图集合和路由](https://github.com/meetbill/pine/wiki/rest_tutorial_routers.md)
+> * [coreapi](https://github.com/meetbill/pine/wiki/rest_tutorial_coreapi.md)
 
 ## 2 安装 rest_framework
 ### 2.1 安装
