@@ -51,9 +51,6 @@ urlpatterns = [
 
 如果您在浏览器中访问 API 根，您现在应该可以看到 corejson, 表示可以工作。
 
-![](./corejson-format.png)
-
-
 我们还可以通过在```Accept```标题中指定所需的内容类型来从命令行请求架构。
 
 ```python
