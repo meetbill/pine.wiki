@@ -15,6 +15,7 @@
 > * [X] [bootstrap](https://github.com/meetbill/pine/wiki/bootstrap)
 > * 发布
 >   * [X] [gunicorn](https://github.com/meetbill/pine/wiki/gunicorn)
+> * [django-cas 单点登录](https://github.com/meetbill/pine/wiki/django-cas)
 ## todo
 [todo](https://github.com/meetbill/pine/wiki/todo)
 ## 其他
