@@ -9,7 +9,9 @@
     * [2.1 安装](#21-安装)
     * [2.2 配置](#22-配置)
 * [3 通过 API 获取的 zabbix 数据](#3-通过-api-获取的-zabbix-数据)
-* [4 设置 viewset](#4-设置-viewset)
+* [4 视图展示](#4-视图展示)
+    * [4.1 传统方法](#41-传统方法)
+    * [4.2 设置 viewsets](#42-设置-viewsets)
 * [5 设置 router 以及 urls](#5-设置-router-以及-urls)
 
 <!-- vim-markdown-toc -->
@@ -46,7 +48,16 @@ vim zabbix_manager_web/settings.py 添加 `'rest_framework',` 到 INSTALLED_APPS
 
 通过 API 获取 zabbix 数据的话，不需要创建 django model 以及 django rest 的序列化
 
-## 4 设置 viewset
+## 4 视图展示
+### 4.1 传统方法
+
+传统方法视图（view）使用函数视图和类视图
+
+但是路由需要使用 django 原有路由
+
+### 4.2 设置 viewsets
+
+通过视图组（viewsets）可以实现自定义路由
 
 例子：api/views.py
 ```
