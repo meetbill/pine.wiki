@@ -13,8 +13,8 @@
 >   * [X] [angularjs](https://github.com/meetbill/pine/wiki/angularjs)
 >   * [ ] [vue](https://github.com/meetbill/pine/wiki/vue)
 > * bootstrap
->   * [bootstrap 下载及官网](https://github.com/meetbill/pine/wiki/bootstrap)
->   * [bootstrap 使用](https://github.com/meetbill/pine/wiki/bootstrap_learn)
+>   * [X] [bootstrap 下载及官网](https://github.com/meetbill/pine/wiki/bootstrap)
+>   * [ ] [bootstrap 使用](https://github.com/meetbill/pine/wiki/bootstrap_learn)
 > * 发布
 >   * [X] [gunicorn](https://github.com/meetbill/pine/wiki/gunicorn)
 > * [django-cas 单点登录](https://github.com/meetbill/pine/wiki/django-cas)
