@@ -1,5 +1,5 @@
 # bootstrap 使用
-## ng-repeat 中的序号
+## 1 ng-repeat 中的序号
 ```
 [{$index+1}]
 ```
