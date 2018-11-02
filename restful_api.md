@@ -104,3 +104,5 @@ urlpatterns = [
 ]
 
 ```
+
+[Django Rest Framework(认证、权限、限制访问频率)](https://www.cnblogs.com/huchong/p/8450353.html#_label1)
