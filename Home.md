@@ -6,7 +6,9 @@
 >   * [static](https://github.com/meetbill/pine/wiki/static)
 >   * [template](https://github.com/meetbill/pine/wiki/template)
 > * [RESTful](https://github.com/meetbill/pine/wiki/restful_api)
->   * [ ] [使用 rest-framework-jwt 进行身份认证]
+>   * 认证及权限
+>     * [X] [rest-framework 请求认证流程](https://github.com/meetbill/pine/wiki/rest-auth)
+>     * [ ] [使用 rest-framework-jwt 进行身份认证]
 >   * [ ] [login](https://github.com/meetbill/pine/wiki/login)
 >   * [X] [swagger 文档](https://github.com/meetbill/pine/wiki/swagger)———可不配置
 > * js
