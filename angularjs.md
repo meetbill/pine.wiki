@@ -1,40 +1,44 @@
 ## angularjs[1.6.8]
 <!-- vim-markdown-toc GFM -->
+
 * [1 下载](#1-下载)
 * [2 配置](#2-配置)
-	* [2.1 template 输出网页](#21-template-输出网页)
-		* [2.1.1 django url 配置](#211-django-url-配置)
-		* [2.1.2 设置 template 目录](#212-设置-template-目录)
-		* [2.1.3 编写 html 文件](#213-编写-html-文件)
-		* [2.1.4 查看运行效果](#214-查看运行效果)
-	* [2.2 前端文件引入 angularjs](#22-前端文件引入-angularjs)
-		* [2.2.1 设置静态文件目录](#221-设置静态文件目录)
-		* [2.2.2 前端文件引入 angularjs](#222-前端文件引入-angularjs)
-		* [2.2.3 查看运行效果](#223-查看运行效果)
-	* [2.3 routeProvider 多视图](#23-routeprovider-多视图)
-		* [2.3.1 前端文件引入 angularjs-route](#231-前端文件引入-angularjs-route)
-		* [2.3.2 修改 js 文件](#232-修改-js-文件)
-		* [2.3.3 查看运行效果](#233-查看运行效果)
-	* [2.4 routeProvider 使用 templateUrl 进行多视图](#24-routeprovider-使用-templateurl-进行多视图)
-		* [2.4.1 routeProvider 配置  templateUrl 原理](#241-routeprovider-配置--templateurl-原理)
-		* [2.4.1 routeProvider 配置 templateUrl 原理](#241-routeprovider-配置-templateurl-原理)
-	* [2.5 AngularJS 指令实现导航菜单与主页面分离同时实现切换功能](#25-angularjs-指令实现导航菜单与主页面分离同时实现切换功能)
-		* [2.5.1 新增指令 navbar](#251-新增指令-navbar)
-		* [2.5.2 实现导航菜单点击切换选中时高亮状态](#252-实现导航菜单点击切换选中时高亮状态)
+    * [2.1 template 输出网页](#21-template-输出网页)
+        * [2.1.1 django url 配置](#211-django-url-配置)
+        * [2.1.2 设置 template 目录](#212-设置-template-目录)
+        * [2.1.3 编写 html 文件](#213-编写-html-文件)
+        * [2.1.4 查看运行效果](#214-查看运行效果)
+    * [2.2 前端文件引入 angularjs](#22-前端文件引入-angularjs)
+        * [2.2.1 设置静态文件目录](#221-设置静态文件目录)
+        * [2.2.2 前端文件引入 angularjs](#222-前端文件引入-angularjs)
+        * [2.2.3 查看运行效果](#223-查看运行效果)
+    * [2.3 routeProvider 多视图](#23-routeprovider-多视图)
+        * [2.3.1 前端文件引入 angularjs-route](#231-前端文件引入-angularjs-route)
+        * [2.3.2 修改 js 文件](#232-修改-js-文件)
+        * [2.3.3 查看运行效果](#233-查看运行效果)
+    * [2.4 routeProvider 使用 templateUrl 进行多视图](#24-routeprovider-使用-templateurl-进行多视图)
+        * [2.4.1 routeProvider 配置  templateUrl 原理](#241-routeprovider-配置--templateurl-原理)
+        * [2.4.1 routeProvider 配置 templateUrl 原理](#241-routeprovider-配置-templateurl-原理)
+    * [2.5 AngularJS 指令实现导航菜单与主页面分离同时实现切换功能](#25-angularjs-指令实现导航菜单与主页面分离同时实现切换功能)
+        * [2.5.1 新增指令 navbar](#251-新增指令-navbar)
+        * [2.5.2 实现导航菜单点击切换选中时高亮状态](#252-实现导航菜单点击切换选中时高亮状态)
 * [3 注意](#3-注意)
 * [4 angualr js 笔记](#4-angualr-js-笔记)
-	* [4.1 基础](#41-基础)
-	* [4.2 多视图](#42-多视图)
-	* [4.3 调试](#43-调试)
-	* [4.4 变量](#44-变量)
-		* [4.4.1 location](#441-location)
-		* [4.4.2 resource](#442-resource)
-			* [不同的方式通过 resource 获取数据](#不同的方式通过-resource-获取数据)
+    * [4.1 基础](#41-基础)
+    * [4.2 多视图](#42-多视图)
+    * [4.3 调试](#43-调试)
+    * [4.4 变量](#44-变量)
+        * [4.4.1 location](#441-location)
+        * [4.4.2 resource](#442-resource)
+            * [不同的方式通过 resource 获取数据](#不同的方式通过-resource-获取数据)
+    * [4.5 tab 页与 get 参数](#45-tab-页与-get-参数)
+        * [bootstrap 使用 data-* 属性切换标签页](#bootstrap-使用-data--属性切换标签页)
+        * [标签页与 url 参数联动](#标签页与-url-参数联动)
 * [5 日常使用技巧](#5-日常使用技巧)
-	* [5.1 使用 ng-repeat-start 指令合并单元格](#51-使用-ng-repeat-start-指令合并单元格)
+    * [5.1 使用 ng-repeat-start 指令合并单元格](#51-使用-ng-repeat-start-指令合并单元格)
 * [6 常见问题](#6-常见问题)
-	* [6.1 controller 不能写成全局](#61-controller-不能写成全局)
-	* [6.2 输出字典中的 key](#62-输出字典中的-key)
+    * [6.1 controller 不能写成全局](#61-controller-不能写成全局)
+    * [6.2 输出字典中的 key](#62-输出字典中的-key)
 * [7 常见错误说明](#7-常见错误说明)
 
 <!-- vim-markdown-toc -->
@@ -50,8 +54,8 @@
 或者百度静态资源库
 
 > * angular.min.js
-> * angular-route.min.js-----------路由
-> * angular-resource.min.js--------与后端 restful 接口进行交互
+> * angular-route.min.js----------- 路由
+> * angular-resource.min.js-------- 与后端 restful 接口进行交互
 
 ## 2 配置
 ### 2.1 template 输出网页
@@ -243,7 +247,7 @@ app.config(['$routeProvider', function($routeProvider){
 
 #### 2.4.1 routeProvider 配置  templateUrl 原理
 
-【2018年1月4日】
+【2018 年 1 月 4 日】
 
 根据 django 的 STATIC_URL 设置进行配置多视图 html
 ```
@@ -253,12 +257,12 @@ Django 中的设置如：STATIC_URL = '/static/'
 
 浏览器上输入： http://192.168.1.2:8000/static/partials/main.html 那么就相当与访问 /home/mysite/common_static/partials/main.html
 
-故而: 在 2.3 的基础上，将 template 修改为 templateUrl 同时配置对应的 html 文件位置即可，即 'static/partials/main.html'
+故而：在 2.3 的基础上，将 template 修改为 templateUrl 同时配置对应的 html 文件位置即可，即 'static/partials/main.html'
 ```
 
 #### 2.4.1 routeProvider 配置 templateUrl 原理
 
-【2018年1月4日】
+【2018 年 1 月 4 日】
 
 根据 django 的 STATIC_URL 设置进行配置多视图 html
 ```
@@ -268,7 +272,7 @@ Django 中的设置如：STATIC_URL = '/static/'
 
 浏览器上输入： http://192.168.1.2:8000/static/partials/main.html 那么就相当与访问 /home/mysite/common_static/partials/main.html
 
-故而: 在 2.3 的基础上，将 template 修改为 templateUrl 同时配置对应的 html 文件位置即可，即 'static/partials/main.html'
+故而：在 2.3 的基础上，将 template 修改为 templateUrl 同时配置对应的 html 文件位置即可，即 'static/partials/main.html'
 ```
 ### 2.5 AngularJS 指令实现导航菜单与主页面分离同时实现切换功能
 
@@ -316,7 +320,7 @@ html 中使用此指令
 通过 controller 中的  $rootScope.currentItem 与 特定菜单进行比较，以确定此菜单状态
 
 ```
-tscope设置的变量在所有controller里面都是可以直接用{{$root.变量名}}来显示的，当然也可以赋值给$scope.
+tscope 设置的变量在所有 controller 里面都是可以直接用{{$root. 变量名}}来显示的，当然也可以赋值给 $scope.
 ```
 
 ## 3 注意
@@ -348,12 +352,12 @@ scope 是模型。scope 是一个 JavaScript 对象，带有属性和方法，�
 
 ```
 $routeProvider.when(url,{
-    template:string, //在ng-view中插入简单的html内容
-    templateUrl:string, //在ng-view中插入html模版文件
-    controller:string,function / array, //在当前模版上执行的controller函数
-    controllerAs:string, //为controller指定别名
-    redirectTo:string,function, //重定向的地址
-    resolve:object<key,function> //指定当前controller所依赖的其他模块
+    template:string, // 在 ng-view 中插入简单的 html 内容
+    templateUrl:string, // 在 ng-view 中插入 html 模版文件
+    controller:string,function / array, // 在当前模版上执行的 controller 函数
+    controllerAs:string, // 为 controller 指定别名
+    redirectTo:string,function, // 重定向的地址
+    resolve:object<key,function> // 指定当前 controller 所依赖的其他模块
 });
 ```
 ### 4.3 调试
@@ -387,7 +391,7 @@ $location.protocol();
 $location.url();
 // ?#name=cccccc
 
-// 获取url参数
+// 获取 url 参数
 $location.search().name;
 // or
 $location.search()['name'];
@@ -462,6 +466,57 @@ Example 4 : Success callback inside the get()
 Example 5 : Error callback inside the get()
 404
 ```
+
+### 4.5 tab 页与 get 参数
+
+#### bootstrap 使用 data-* 属性切换标签页
+
+bootstrap 的标签页切换可以通过以下链接进行查看
+```
+https://github.com/meetbill/pine/wiki/bootstrap_learn
+```
+bootstrap 的标签页：
+> * 优点：编写简单
+> * 缺点：无法通过特定 url 在页面上展示对应的 tab 页面
+
+#### 标签页与 url 参数联动
+
+controller.js 的对应 controller 中增加如下信息，其中
+
+> * location.search() 可以获取到 url 参数信息
+```
+   $scope.sec = $location.search().sec
+    if ($scope.sec == null) {
+        $scope.sec = 'config'
+        $location.search("sec","config")
+    }
+    $scope.change_sec=function (sec) {
+        $location.search("sec",sec)
+    };
+    console.log($scope.sec);
+```
+标签页处代码如下，这样就可以根据获取到的参数信息默认高亮某个 tab，以及进行点击切换时进行更新 URL 参数
+```
+    <ul class="nav nav-tabs">
+        <li ng-class="{active: sec  == 'config'}" ><a  ng-click="change_sec('config')" data-toggle="tab" data-target="#config">配置检查</a></li>
+        <li ng-class="{active: sec  == 'status'}" ><a  ng-click="change_sec('status')" data-toggle="tab" data-target="#status">运行状态</a></li>
+    </ul>
+```
+标签对应的内容如下：
+```
+<div class="tab-content">
+        <div class="tab-pane" ng-class="{active: sec  == 'config'}" id="config">
+            <h4>配置检查</h4>
+        </div>
+         <div class="tab-pane" ng-class="{active: sec  == 'status'}" id="status">
+            <h4>运行状态</h4>
+        </div>
+</div>
+```
+
+
+
+
 ## 5 日常使用技巧
 ### 5.1 使用 ng-repeat-start 指令合并单元格
 
@@ -551,14 +606,14 @@ Example 5 : Error callback inside the get()
 
 ## 6 常见问题
 ### 6.1 controller 不能写成全局
-angularjs 1.2和1.3controller写法不一样
+angularjs 1.2 和 1.3controller 写法不一样
 ```
-1.2 controller可以写成function OrderListCtrl($scope){
+1.2 controller 可以写成 function OrderListCtrl($scope){
 $scope.xxx=ooo;
 
 }
 
-1.3要这样写 ngApp.controller(“OrderListCrl”,function($scope){
+1.3 要这样写 ngApp.controller(“OrderListCrl”,function($scope){
 $scope.xxx=ooo;
 
 });
