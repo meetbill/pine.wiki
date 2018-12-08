@@ -25,3 +25,5 @@
 目前pine 中  li 标签中的 `<li><a data-target="#tab2" data-toggle="tab">tab2</a></li>` 加上 `href="#”`会有异常
 
 即: 如 `<li><a href="#" data-target="#tab2" data-toggle="tab">tab2</a></li>`
+
+程序中代码是在网页中打开此页面后，默认的标签页是第一个标签页（也就是 class="active"），在页面点击标签操作后，进行切换操作
