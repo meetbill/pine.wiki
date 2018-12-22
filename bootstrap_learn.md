@@ -27,3 +27,24 @@
 即: 如 `<li><a href="#" data-target="#tab2" data-toggle="tab">tab2</a></li>`
 
 程序中代码是在网页中打开此页面后，默认的标签页是第一个标签页（也就是 class="active"），在页面点击标签操作后，进行切换操作，这个时候对应的样式就会发生变化
+
+[tab-页与-get-参数](https://github.com/meetbill/pine/wiki/angularjs#45-tab-%E9%A1%B5%E4%B8%8E-get-%E5%8F%82%E6%95%B0)
+
+## 3 具有响应式特性的嵌入内容
+
+先引入本地的CSS文件
+```
+<link href="bootstrap.min.css" rel="stylesheet">
+```
+
+先创建具有响应式特性的嵌入内容
+
+在容器div里面创建一个class为embed-responsive的div，还要指定是16:9还是4:3
+```
+<div class="container">
+    <div class="embed-responsive embed-responsive-16by9">
+        <iframe class="embed-responsive-item" src="https://www.baidu.com/"></iframe>
+    </div>
+</div>
+```
+
