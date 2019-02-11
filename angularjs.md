@@ -315,6 +315,14 @@ html 中使用此指令
 ```
 <div navbar ></div>
 ```
+导航栏使用 logo
+```
+<div class="navbar-header">
+    <a class="navbar-brand" href="#">
+        <img alt="Brand" style="max-width:100px;margin-top:-7px;" src="...">
+    </a>
+</div>
+```
 #### 2.5.2 实现导航菜单点击切换选中时高亮状态
 
 通过 controller 中的  $rootScope.currentItem 与 特定菜单进行比较，以确定此菜单状态
