@@ -323,6 +323,19 @@ html 中使用此指令
     </a>
 </div>
 ```
+解决悬浮层（悬浮 header、footer）会遮挡住内容的方法
+
+导航栏使用 `navbar-fixed-top` 悬浮在最上层并置顶时，会发现导航栏会遮盖页面上面的部分
+
+可以使用如下方法：（修改 templates/index.html）增加 `style="margin-top:50px;"`
+```
+<body>
+<div class="container" style="margin-top:50px;">
+	<div ng-view></div>
+</div>
+</body>
+```
+50px 为 navbar 的默认高度
 #### 2.5.2 实现导航菜单点击切换选中时高亮状态
 
 通过 controller 中的  $rootScope.currentItem 与 特定菜单进行比较，以确定此菜单状态
@@ -637,3 +650,4 @@ $scope.xxx=ooo;
 
 > * [$injector:unpr] 注入错误
 > * [$injector:modulerr] 模块注入错误
+
