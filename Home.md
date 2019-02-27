@@ -17,6 +17,8 @@
 > * bootstrap
 >   * [X] [bootstrap 下载及官网](https://github.com/meetbill/pine/wiki/bootstrap)
 >   * [ ] [bootstrap 使用](https://github.com/meetbill/pine/wiki/bootstrap_learn)
+>     * 可以结合 layui 使用（备用方案）
+>     * 可以结合 Angulr 使用（推荐）
 > * 发布
 >   * [X] [gunicorn](https://github.com/meetbill/pine/wiki/gunicorn)
 > * [django-cas 单点登录](https://github.com/meetbill/pine/wiki/django-cas)
