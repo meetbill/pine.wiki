@@ -23,6 +23,7 @@
 >   * [X] [gunicorn](https://github.com/meetbill/pine/wiki/gunicorn)
 > * [django-cas 单点登录](https://github.com/meetbill/pine/wiki/django-cas)
 > * 用户和鉴权管理
+>   * [X] [Django 中内置的权限控制](https://www.cnblogs.com/esperyong/tag/Django/)
 >   * [ ] [rbac](https://github.com/meetbill/pine/wiki/rbac)
 ## todo
 [todo](https://github.com/meetbill/pine/wiki/todo)
