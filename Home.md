@@ -22,6 +22,8 @@
 > * 发布
 >   * [X] [gunicorn](https://github.com/meetbill/pine/wiki/gunicorn)
 > * [django-cas 单点登录](https://github.com/meetbill/pine/wiki/django-cas)
+> * 用户和鉴权管理
+>   * [ ] [rbac](https://github.com/meetbill/pine/wiki/rbac)
 ## todo
 [todo](https://github.com/meetbill/pine/wiki/todo)
 ## 其他
