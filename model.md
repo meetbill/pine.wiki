@@ -1,4 +1,21 @@
 ## django 数据库
+
+<!-- vim-markdown-toc GFM -->
+
+* [auth](#auth)
+    * [auth_group](#auth_group)
+    * [auth_group_permissions](#auth_group_permissions)
+    * [auth_permission](#auth_permission)
+    * [auth_user](#auth_user)
+    * [auth_user_groups](#auth_user_groups)
+    * [auth_user_user_permissions](#auth_user_user_permissions)
+* [admin](#admin)
+    * [django_admin_log](#django_admin_log)
+    * [django_content_type](#django_content_type)
+    * [django_migrations](#django_migrations)
+    * [django_session](#django_session)
+
+<!-- vim-markdown-toc -->
 ## auth
 auth 有 6 个表
 > * auth_group
@@ -88,3 +105,52 @@ admin 有 4 张表
 > * django_content_type
 > * django_migrations
 > * django_session
+### django_admin_log
+```
++-----------------+----------------------+------+-----+---------+----------------+
+| Field           | Type                 | Null | Key | Default | Extra          |
++-----------------+----------------------+------+-----+---------+----------------+
+| id              | int(11)              | NO   | PRI | NULL    | auto_increment |
+| action_time     | datetime(6)          | NO   |     | NULL    |                |
+| object_id       | longtext             | YES  |     | NULL    |                |
+| object_repr     | varchar(200)         | NO   |     | NULL    |                |
+| action_flag     | smallint(5) unsigned | NO   |     | NULL    |                |
+| change_message  | longtext             | NO   |     | NULL    |                |
+| content_type_id | int(11)              | YES  | MUL | NULL    |                |
+| user_id         | int(11)              | NO   | MUL | NULL    |                |
++-----------------+----------------------+------+-----+---------+----------------+
+8 rows in set (0.00 sec)
+```
+### django_content_type
+```
++-----------+--------------+------+-----+---------+----------------+
+| Field     | Type         | Null | Key | Default | Extra          |
++-----------+--------------+------+-----+---------+----------------+
+| id        | int(11)      | NO   | PRI | NULL    | auto_increment |
+| app_label | varchar(100) | NO   | MUL | NULL    |                |
+| model     | varchar(100) | NO   |     | NULL    |                |
++-----------+--------------+------+-----+---------+----------------+
+3 rows in set (0.00 sec)
+```
+### django_migrations
+```
+| Field   | Type         | Null | Key | Default | Extra          |
++---------+--------------+------+-----+---------+----------------+
+| id      | int(11)      | NO   | PRI | NULL    | auto_increment |
+| app     | varchar(255) | NO   |     | NULL    |                |
+| name    | varchar(255) | NO   |     | NULL    |                |
+| applied | datetime(6)  | NO   |     | NULL    |                |
++---------+--------------+------+-----+---------+----------------+
+4 rows in set (0.00 sec)
+```
+### django_session
+```
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| session_key  | varchar(40) | NO   | PRI | NULL    |       |
+| session_data | longtext    | NO   |     | NULL    |       |
+| expire_date  | datetime(6) | NO   | MUL | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+```
