@@ -25,6 +25,8 @@
 > * 用户和鉴权管理
 >   * [X] [Django 中内置的权限控制](https://www.cnblogs.com/esperyong/tag/Django/)
 >   * [ ] [rbac](https://github.com/meetbill/pine/wiki/rbac)
+> * django 数据库
+>   * [X] [django 数据库](https://github.com/meetbill/pine/wiki/model)
 ## todo
 [todo](https://github.com/meetbill/pine/wiki/todo)
 ## 其他
