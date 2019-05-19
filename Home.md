@@ -11,6 +11,7 @@ Django 自带的后台管理是 Django 明显特色之一，可以让我们快�
 >   * [static](https://github.com/meetbill/pine/wiki/static)
 >   * [template](https://github.com/meetbill/pine/wiki/template)
 >   * [admin](https://github.com/meetbill/pine/wiki/django_admin)
+>   * [model](https://github.com/meetbill/pine/wiki/django_model)
 > * [RESTful](https://github.com/meetbill/pine/wiki/restful_api)
 >   * 认证及权限
 >     * [X] [rest-framework 请求认证流程](https://github.com/meetbill/pine/wiki/rest-auth)
