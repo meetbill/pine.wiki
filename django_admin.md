@@ -5,6 +5,8 @@
 
 * [1 激活管理工具](#1-激活管理工具)
 * [2 使用管理工具](#2-使用管理工具)
+* [3 注册模型类](#3-注册模型类)
+    * [自定义数据模型显示哪些字段信息](#自定义数据模型显示哪些字段信息)
 
 <!-- vim-markdown-toc -->
 
@@ -55,4 +57,34 @@ Email address: admin@runoob.com
 Password:
 Password (again):
 Superuser created successfully.
+```
+## 3 注册模型类
+
+在应用下的admin.py中注册模型类：告诉djang框架，根据注册的模型类来生成对应表管理页面：
+```
+# app01/admin.py:
+from app01.models import Department, Employee
+
+# 注册Model类
+admin.site.register(Department)
+admin.site.register(Employee)
+```
+### 自定义数据模型显示哪些字段信息
+
+自定义模型管理类，作用：告诉django在生成的管理页面上显示哪些内容。
+```
+# app01/admin.py:
+class DepartmentAdmin(admin.ModelAdmin):
+    # 指定后台网页要显示的字段
+    list_display = ["id", "name", "create_date"]
+
+
+class EmployeeAdmin(admin.ModelAdmin):
+    # 指定后台网页要显示的字段
+    list_display = ["id", "name", "age", "sex", "comment"]
+
+
+# 注册Model类
+admin.site.register(Department, DepartmentAdmin)
+admin.site.register(Employee, EmployeeAdmin)
 ```
