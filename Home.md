@@ -1,4 +1,9 @@
 ## Pine
+
+一个网站分为前台（普通用户访问）和管理后台（由网站管理员访问）两部分
+
+Django 自带的后台管理是 Django 明显特色之一，可以让我们快速便捷管理数据。后台管理可以在各个 app 的 admin.py 文件中进行控制。
+
 ## 前言
 > * [项目结构](https://github.com/meetbill/pine/wiki/project)
 ## 实践记录
