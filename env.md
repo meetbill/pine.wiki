@@ -1,6 +1,15 @@
 ## 环境安装
+<!-- vim-markdown-toc GFM -->
 
-### 1 virtualenv
+* [1 virtualenv](#1-virtualenv)
+* [2 django](#2-django)
+    * [2.1 时区和语言设置](#21-时区和语言设置)
+    * [2.2 设置管理密码](#22-设置管理密码)
+    * [2.3 Django 重设 Admin 密码](#23-django-重设-admin-密码)
+
+<!-- vim-markdown-toc -->
+
+## 1 virtualenv
 ```
 # 安装 virtualenv
 pip install virtualenv
@@ -12,7 +21,7 @@ virtualenv dev_env
 cd dev_env
 source ./bin/activate
 
-# 使用 pip 查看当前库,可以看到只有 3 个 
+# 使用 pip 查看当前库，可以看到只有 3 个
 pip list
 
 # 关闭 virtualenv 则使用 deactivate
@@ -34,7 +43,7 @@ vim pine/settings.py 设置 ALLOWED_HOSTS = ["*"]
 python manage.py startapp api
 vim pine/settings.py 添加 'api', 到 INSTALLED_APPS 列表中
 
-## static 目录和template 目录
+## static 目录和 template 目录
 
 ```
 ### 2.1 时区和语言设置
@@ -49,11 +58,11 @@ setting.py
 // 初始化表
 python manage.py makemigrations
 python manage.py migrate
-// 创建管理用户	
+// 创建管理用户
 python manage.py createsuperuser
 (admin qwer1234)
 ```
-ps:初始化表时
+ps: 初始化表时
 ```
 Operations to perform:
   Apply all migrations: admin, auth, contenttypes, sessions
@@ -71,4 +80,16 @@ Running migrations:
   Applying auth.0007_alter_validators_add_error_messages... OK
   Applying auth.0008_alter_user_username_max_length... OK
   Applying sessions.0001_initial... OK
+```
+### 2.3 Django 重设 Admin 密码
+
+django 设置用户是 python manage.py createsuperuser, 但是如果忘记密码，那么应该进入 shell 环境 下修改
+```
+python manage.py shell
+
+from django.contrib.auth.models import User
+
+user = User.objects.get(username='admin')
+user.set_password('new_password')
+user.save()
 ```
