@@ -48,7 +48,7 @@ TEMPLATES = [
 from django.shortcuts import render, render_to_response
 
 ### 作用
-两者均是用来展示模板页面的。
+两者均是用来展示模板页面的。两个快捷函数都是内部调用了 django.template.loader.render_to_string 函数.
 
 ### 参数区别
 最明显的一个，render 的第一个参数是 request, 后面的参数则和 render_to_response 相同
