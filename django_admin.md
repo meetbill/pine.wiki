@@ -3,10 +3,13 @@
 
 <!-- vim-markdown-toc GFM -->
 
-* [1 激活管理工具](#1-激活管理工具)
-* [2 使用管理工具](#2-使用管理工具)
-* [3 注册模型类](#3-注册模型类)
+* [1 Django admin](#1-django-admin)
+    * [1.1 激活管理工具](#11-激活管理工具)
+    * [1.2 使用管理工具](#12-使用管理工具)
+    * [1.3 注册模型类](#13-注册模型类)
     * [自定义数据模型显示哪些字段信息](#自定义数据模型显示哪些字段信息)
+* [2 simpleui](#2-simpleui)
+    * [2.1 介绍](#21-介绍)
 
 <!-- vim-markdown-toc -->
 
@@ -27,7 +30,9 @@ INSTALLED_APPS = (
 ```
 django.contrib 是一套庞大的功能集，它是 Django 基本代码的组成部分。
 
-## 1 激活管理工具
+## 1 Django admin
+
+### 1.1 激活管理工具
 
 通常我们在生成项目时会在 urls.py 中自动设置好，我们只需去掉注释即可。
 
@@ -45,7 +50,7 @@ urlpatterns = [
 ```
 当这一切都配置好后，Django 管理工具就可以运行了。
 
-## 2 使用管理工具
+### 1.2 使用管理工具
 启动开发服务器，然后在浏览器中访问 http://127.0.0.1:8000/admin/，得到如下界面：
 
 
@@ -58,20 +63,20 @@ Password:
 Password (again):
 Superuser created successfully.
 ```
-## 3 注册模型类
+### 1.3 注册模型类
 
-在应用下的admin.py中注册模型类：告诉djang框架，根据注册的模型类来生成对应表管理页面：
+在应用下的 admin.py 中注册模型类：告诉 Django 框架，根据注册的模型类来生成对应表管理页面：
 ```
 # app01/admin.py:
 from app01.models import Department, Employee
 
-# 注册Model类
+# 注册 Model 类
 admin.site.register(Department)
 admin.site.register(Employee)
 ```
 ### 自定义数据模型显示哪些字段信息
 
-自定义模型管理类，作用：告诉django在生成的管理页面上显示哪些内容。
+自定义模型管理类，作用：告诉 django 在生成的管理页面上显示哪些内容。
 ```
 # app01/admin.py:
 class DepartmentAdmin(admin.ModelAdmin):
@@ -84,7 +89,26 @@ class EmployeeAdmin(admin.ModelAdmin):
     list_display = ["id", "name", "age", "sex", "comment"]
 
 
-# 注册Model类
+# 注册 Model 类
 admin.site.register(Department, DepartmentAdmin)
 admin.site.register(Employee, EmployeeAdmin)
 ```
+
+## 2 simpleui
+
+### 2.1 介绍
+
+[simpleui](https://github.com/newpanjing/simpleui) 是一款基于 vue+element-ui 的 django admin 主题
+
+> JS 框架
+```
+前端三大 JS 框架 Vue、React、AngularJS
+```
+> UI 框架
+```
+EasyUI
+BootStrap
+LayUI（和 Vue 等冲突）
+ElementUI
+```
+
