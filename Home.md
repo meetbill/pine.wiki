@@ -6,6 +6,7 @@ Django 自带的后台管理是 Django 明显特色之一，可以让我们快�
 
 ## 前言
 > * [项目结构](https://github.com/meetbill/pine/wiki/project)
+> * [Django 设计哲学](https://docs.djangoproject.com/zh-hans/2.2/misc/design-philosophies/)
 ## 实践记录
 > * [环境安装](https://github.com/meetbill/pine/wiki/env)
 >   * [static](https://github.com/meetbill/pine/wiki/static)
