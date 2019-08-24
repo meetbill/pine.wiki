@@ -1,7 +1,9 @@
 ## angularjs[1.6.8]
 <!-- vim-markdown-toc GFM -->
 
-* [1 下载](#1-下载)
+* [1 简介](#1-简介)
+    * [1.1 MVVM](#11-mvvm)
+    * [1.2 下载](#12-下载)
 * [2 配置](#2-配置)
     * [2.1 template 输出网页](#21-template-输出网页)
         * [2.1.1 django url 配置](#211-django-url-配置)
@@ -48,7 +50,21 @@
 > * 新加的记录后面加着`##`
 > * 修改的记录后面加着`#*`
 
-## 1 下载
+## 1 简介
+
+### 1.1 MVVM
+
+MVVM 核心：Model（模型），View(UI)，ViewModel（视图模型）
+
+```
+Model：数据展现的对象模型
+View：页面 UI
+ViewModel：实现 Model 和 View 的双向绑定（ViewModel 的含义就是 "Model of View"，视图的模型）
+
+它们的工作模型应该是：Model<=>ViewModel<=>View
+```
+
+### 1.2 下载
 [angularjs 下载](https://code.angularjs.org/)
 
 或者百度静态资源库
@@ -650,4 +666,5 @@ $scope.xxx=ooo;
 
 > * [$injector:unpr] 注入错误
 > * [$injector:modulerr] 模块注入错误
+
 
