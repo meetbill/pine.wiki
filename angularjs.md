@@ -2,8 +2,10 @@
 <!-- vim-markdown-toc GFM -->
 
 * [1 简介](#1-简介)
-    * [1.1 MVVM](#11-mvvm)
-    * [1.2 下载](#12-下载)
+    * [1.1 基础](#11-基础)
+        * [关于 ng-model 和 ng-bind 还有{{}}](#关于-ng-model-和-ng-bind-还有)
+    * [1.2 MVVM](#12-mvvm)
+    * [1.3 下载](#13-下载)
 * [2 配置](#2-配置)
     * [2.1 template 输出网页](#21-template-输出网页)
         * [2.1.1 django url 配置](#211-django-url-配置)
@@ -52,7 +54,27 @@
 
 ## 1 简介
 
-### 1.1 MVVM
+### 1.1 基础
+
+#### 关于 ng-model 和 ng-bind 还有{{}}
+
+> * ng-bind 是从 $scope -> view 的单向绑定
+> * ng-modle 是 $scope <-> view 的双向绑定
+
+在 AngularJS 中显示模型中的数据有两种方式：
+
+```
+表达式
+<p>{{text}}</p>
+
+使用基于属性的指令，ng-bind：
+<p ng-bind="text"></p>
+```
+主要区别在于，使用花括号语法时，在 AngularJS 使用数据替换模板中的花括号时，第一个加载的页面，通常是应用中的 index.html，其未被渲染的模板可能会被用户看到。而使用第二站方法的视图不会遇到这种问题。
+
+原因是，浏览器需要首先加载 index.html 页面，渲染它，然后 AngularJS 才能把它解析成你期望看到的内容。
+
+### 1.2 MVVM
 
 MVVM 核心：Model（模型），View(UI)，ViewModel（视图模型）
 
@@ -68,7 +90,7 @@ ViewModel：实现 Model 和 View 的双向绑定（ViewModel 的含义就是 "M
 在 Model 中变量和方法 $scope.variable & $scope.function()
 在 View 界面中不会出现 $scope 字符，直接写在 {{expression}}，会输出对应的 variable 或者 function() 的值
 ```
-### 1.2 下载
+### 1.3 下载
 [angularjs 下载](https://code.angularjs.org/)
 
 或者百度静态资源库
@@ -670,5 +692,6 @@ $scope.xxx=ooo;
 
 > * [$injector:unpr] 注入错误
 > * [$injector:modulerr] 模块注入错误
+
 
 
