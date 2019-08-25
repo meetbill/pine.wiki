@@ -3,7 +3,8 @@
 
 * [1 简介](#1-简介)
     * [1.1 基础](#11-基础)
-        * [关于 ng-model 和 ng-bind 还有{{}}](#关于-ng-model-和-ng-bind-还有)
+        * [关于 ng-model 和 ng-bind 以及 {{}}](#关于-ng-model-和-ng-bind-以及-)
+        * [隐式和显式依赖注入](#隐式和显式依赖注入)
     * [1.2 MVVM](#12-mvvm)
     * [1.3 下载](#13-下载)
 * [2 配置](#2-配置)
@@ -58,7 +59,7 @@
 
 [菜鸟教程](https://www.runoob.com/angularjs/angularjs-tutorial.html)
 
-#### 关于 ng-model 和 ng-bind 还有{{}}
+#### 关于 ng-model 和 ng-bind 以及 {{}}
 
 > * ng-bind 是从 $scope -> view 的单向绑定
 > * ng-modle 是 $scope <-> view 的双向绑定
@@ -76,6 +77,63 @@
 
 原因是，浏览器需要首先加载 index.html 页面，渲染它，然后 AngularJS 才能把它解析成你期望看到的内容。
 
+#### 隐式和显式依赖注入
+
+> * 1. 隐式注入：不需要开发人员干预，angularJS 自动根据参数的名称识别和注入数据
+> * 2. 显式注入：开发人员通过字符串描述，告诉 angular 需要注入的对象名称
+
+在之前学习 AngularJS 的过程中，用到了隐式依赖注入，比如：
+
+```javascript
+<script type="text/javascript">
+    angular.module('app', [])
+    .controller('Controller1', function($scope) {
+        $scope.something = 'hello world';
+    });
+</script>
+```
+依赖注入 $scope。这么写有个弊端，在发布的时候，往往要压缩 JavaScript 代码，压缩时，会替换掉变量名。比如 $scope 会替换成长度更小的 a，但是 $scope 这个名字又是不能改动的，否则会无法识别。所以这种隐式的依赖注入方法不好。
+
+AngularJS 提倡用以下这种方法：
+
+```javascript
+<script type="text/javascript">
+    angular.module('app', [])
+    .controller('Controller1', ['$scope', function(parm){
+        parm.something = 'hello world';
+    }]);
+</script>
+```
+这种方法是显式的依赖注入，把 $scope 当作一个字符串，则压缩时不会被替换掉，随便命名一个参数 parm，在函数体中运用时同名即可。
+
+不仅是 controller，其它需要依赖注入的地方都提倡用显式的方法。
+
+```javascript
+var myApp = angular.module('myApp', [], function () {
+
+})
+    //隐式的依赖注入
+    // .factory('CustomeService', function ($window) {
+    //     console.log($window);
+    // })
+    //显示的依赖注入
+    .factory('CustomService',['$window',function (a) {//a参数就是$window
+        console.log(a);
+    }])
+    //隐式的依赖注入
+    .controller('secondController', function ($scope, CustomService) {
+    })
+// //显式的依赖注入(推荐使用)
+// .controller('secondController', ['$scope', '$filter', function (a, b) {
+//     console.log(b('json')([1, 2, 3, 4, 5]));
+// }])
+
+
+function otherController(a) {
+    console.log(a);
+}
+otherController.$inject = ['$scope']; //此处的$scope就是上面的参数a
+```
 ### 1.2 MVVM
 
 MVVM 核心：Model（模型），View(UI)，ViewModel（视图模型）
@@ -90,7 +148,7 @@ ViewModel：实现 Model 和 View 的双向绑定（ViewModel 的含义就是 "M
 数据双向绑定
 ```
 在 Model 中变量和方法 $scope.variable & $scope.function()
-在 View 界面中不会出现 $scope 字符，直接写在 {{expression}}，会输出对应的 variable 或者 function() 的值，而表达式中的 variable 和 function() 是 $scope的属性或者方法
+在 View 界面中不会出现 $scope 字符，直接写在 {{expression}}，会输出对应的 variable 或者 function() 的值，而表达式中的 variable 和 function() 是 $scope 的属性或者方法
 ```
 ### 1.3 下载
 [angularjs 下载](https://code.angularjs.org/)
@@ -125,7 +183,7 @@ urlpatterns = [
 
 在 settings.py 设置默认搜索 project 目录下的 templates 目录，并在 project 目录下创建 templates 目录
 
-```
+```python
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -146,7 +204,7 @@ TEMPLATES = [
 
 例子：project/templates/index.html
 
-```
+```html
 <html>
 <body>
 meetbill
@@ -174,7 +232,7 @@ STATICFILES_DIRS = ( BASE_DIR + '/static',  )
 
 (2) 编写 controller 文件 project/static/js/angular/controller.js
 
-```
+```javascript
 var app = angular.module("myApp", []);
 app.config(
     function($interpolateProvider) {
@@ -192,7 +250,7 @@ app.controller("myCtrl", function($scope) {
 ```
 (3) 编写 html 文件 project/templates/index.html
 
-```
+```html
 <html>
 <head>
 <meta charset="utf-8">
@@ -220,7 +278,7 @@ app.controller("myCtrl", function($scope) {
 (1) 编写 html 文件 project/templates/index.html
 > * 增加 angular-route js 文件
 > * 增加 ng-view 标签
-```
+```html
 <!DOCTYPE html>
 <html  ng-app="myApp">
 <head>
@@ -245,7 +303,7 @@ app.controller("myCtrl", function($scope) {
 
 编写 controller 文件 project/static/js/angular/controller.js
 
-```
+```javascript
 var app = angular.module('myApp', ['ngRoute']);
 
 app.controller('RootCtrl', ['$scope', function($scope){
@@ -326,7 +384,7 @@ Django 中的设置如：STATIC_URL = '/static/'
 
 编写指令文件 project/static/js/angular/directives.js
 
-```
+```javascript
 var directives = angular.module('cloudview.directives', []);
 directives.directive('navbar', function(){
     return {
@@ -360,7 +418,7 @@ html 中使用此指令
 <div navbar ></div>
 ```
 导航栏使用 logo
-```
+```html
 <div class="navbar-header">
     <a class="navbar-brand" href="#">
         <img alt="Brand" style="max-width:100px;margin-top:-7px;" src="...">
@@ -415,7 +473,7 @@ scope 是模型。scope 是一个 JavaScript 对象，带有属性和方法，�
 ```
 > * angular-route.js。
 
-```
+```javascript
 $routeProvider.when(url,{
     template:string, // 在 ng-view 中插入简单的 html 内容
     templateUrl:string, // 在 ng-view 中插入 html 模版文件
@@ -694,6 +752,4 @@ $scope.xxx=ooo;
 
 > * [$injector:unpr] 注入错误
 > * [$injector:modulerr] 模块注入错误
-
-
 
