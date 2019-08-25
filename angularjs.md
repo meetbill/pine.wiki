@@ -60,11 +60,14 @@ MVVM 核心：Model（模型），View(UI)，ViewModel（视图模型）
 Model：数据展现的对象模型
 View：页面 UI
 ViewModel：实现 Model 和 View 的双向绑定（ViewModel 的含义就是 "Model of View"，视图的模型）
-         $scope.variable & $scope.function()
 
 它们的工作模型应该是：Model<=>ViewModel<=>View
 ```
-
+数据双向绑定
+```
+在 Model 中变量和方法 $scope.variable & $scope.function()
+在 View 界面中不会出现 $scope 字符，直接写在 {{expression}}，会输出对应的 variable 或者 function() 的值
+```
 ### 1.2 下载
 [angularjs 下载](https://code.angularjs.org/)
 
