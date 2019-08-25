@@ -90,7 +90,7 @@ ViewModel：实现 Model 和 View 的双向绑定（ViewModel 的含义就是 "M
 数据双向绑定
 ```
 在 Model 中变量和方法 $scope.variable & $scope.function()
-在 View 界面中不会出现 $scope 字符，直接写在 {{expression}}，会输出对应的 variable 或者 function() 的值
+在 View 界面中不会出现 $scope 字符，直接写在 {{expression}}，会输出对应的 variable 或者 function() 的值，而表达式中的 variable 和 function() 是 $scope的属性或者方法
 ```
 ### 1.3 下载
 [angularjs 下载](https://code.angularjs.org/)
