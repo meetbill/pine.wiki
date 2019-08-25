@@ -56,6 +56,8 @@
 
 ### 1.1 基础
 
+[菜鸟教程](https://www.runoob.com/angularjs/angularjs-tutorial.html)
+
 #### 关于 ng-model 和 ng-bind 还有{{}}
 
 > * ng-bind 是从 $scope -> view 的单向绑定
