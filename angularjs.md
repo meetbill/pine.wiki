@@ -6,6 +6,9 @@
         * [指令](#指令)
         * [关于 ng-model 和 ng-bind 以及 {{}}](#关于-ng-model-和-ng-bind-以及-)
         * [service](#service)
+        * [AngularJS HTML DOM](#angularjs-html-dom)
+        * [事件](#事件)
+        * [文件包含](#文件包含)
         * [隐式和显式依赖注入](#隐式和显式依赖注入)
     * [1.2 MVVM](#12-mvvm)
     * [1.3 下载](#13-下载)
@@ -87,10 +90,35 @@ AngularJS 指令是扩展的 HTML 属性，带有前缀 ng-
 
 在 AngularJS 中，服务是一个函数或对象，可在你的 AngularJS 应用中使用。
 
-> * $location
-> * $http
-> * $timeout
-> * $interval
+> * $location 地址服务
+> * $http 
+> * $timeout 超时器
+> * $interval 定时器
+
+> $http
+```javascript
+<script>
+var app = angular.module('myApp', []);
+app.controller('siteCtrl', function($scope, $http) {
+  $http.get("https://www.runoob.com/try/angularjs/data/sites.php")
+  .success(function (response) {$scope.names = response.sites;});
+});
+</script>
+```
+
+#### AngularJS HTML DOM
+
+> * ng-disabled 禁用
+> * ng-show 是否显示
+> * ng-hide 是否隐藏
+
+#### 事件
+
+> * ng-click 点击时触发某个事件
+
+#### 文件包含
+
+> * ng-include="'file.html'"
 
 #### 隐式和显式依赖注入
 
