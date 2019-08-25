@@ -5,6 +5,7 @@
     * [1.1 基础](#11-基础)
         * [指令](#指令)
         * [关于 ng-model 和 ng-bind 以及 {{}}](#关于-ng-model-和-ng-bind-以及-)
+        * [service](#service)
         * [隐式和显式依赖注入](#隐式和显式依赖注入)
     * [1.2 MVVM](#12-mvvm)
     * [1.3 下载](#13-下载)
@@ -81,6 +82,15 @@ AngularJS 指令是扩展的 HTML 属性，带有前缀 ng-
 主要区别在于，使用花括号语法时，在 AngularJS 使用数据替换模板中的花括号时，第一个加载的页面，通常是应用中的 index.html，其未被渲染的模板可能会被用户看到。而使用第二站方法的视图不会遇到这种问题。
 
 原因是，浏览器需要首先加载 index.html 页面，渲染它，然后 AngularJS 才能把它解析成你期望看到的内容。
+
+#### service
+
+在 AngularJS 中，服务是一个函数或对象，可在你的 AngularJS 应用中使用。
+
+> * $location
+> * $http
+> * $timeout
+> * $interval
 
 #### 隐式和显式依赖注入
 
