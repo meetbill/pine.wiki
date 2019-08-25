@@ -3,6 +3,7 @@
 
 * [1 简介](#1-简介)
     * [1.1 基础](#11-基础)
+        * [指令](#指令)
         * [关于 ng-model 和 ng-bind 以及 {{}}](#关于-ng-model-和-ng-bind-以及-)
         * [隐式和显式依赖注入](#隐式和显式依赖注入)
     * [1.2 MVVM](#12-mvvm)
@@ -58,6 +59,10 @@
 ### 1.1 基础
 
 [菜鸟教程](https://www.runoob.com/angularjs/angularjs-tutorial.html)
+
+#### 指令
+
+AngularJS 指令是扩展的 HTML 属性，带有前缀 ng-
 
 #### 关于 ng-model 和 ng-bind 以及 {{}}
 
