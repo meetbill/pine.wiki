@@ -20,8 +20,7 @@ Django 自带的后台管理是 Django 明显特色之一，可以让我们快�
 >   * [ ] [login](https://github.com/meetbill/pine/wiki/login)
 >   * [X] [swagger 文档](https://github.com/meetbill/pine/wiki/swagger)———可不配置
 > * js
->   * [X] [js 基础](https://github.com/meetbill/pine/wiki/js)
->   * [X] [angularjs](https://github.com/meetbill/pine/wiki/angularjs)
+>   * [X] [js 基础 & angularjs](https://github.com/meetbill/pine-Angulr/wiki)
 >   * [ ] [vue](https://github.com/meetbill/pine/wiki/vue)
 > * bootstrap
 >   * [X] [bootstrap 下载及官网](https://github.com/meetbill/pine/wiki/bootstrap)
